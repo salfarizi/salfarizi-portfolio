@@ -331,14 +331,6 @@ export const projects = [
     galleryMobileCols: 2,
     gallery: [
       {
-        src: "/images/projects/meatmap/lockup-reverse.png",
-        alt: "MeatMap reverse lockup with the coral pin-and-fork mark and the white MeatMap wordmark",
-        caption: "Lockup — a pin with a fork cut into it",
-        ground: "ink",
-        ratio: "16/6",
-        span: "wide",
-      },
-      {
         src: "/images/projects/meatmap/screen-map.webp",
         alt: "MeatMap explore screen with a city map, coral pins, and a nearby place card",
         caption: "Explore — the map leads, places follow",
@@ -446,14 +438,6 @@ export const projects = [
     ],
     galleryCols: 2,
     gallery: [
-      {
-        src: "/images/projects/tuki/lockup-reverse.png",
-        alt: "Tuki Admin reverse lockup with the violet mark and the white Tuki wordmark",
-        caption: "Lockup — two shapes drawing one T",
-        ground: "ink",
-        ratio: "16/6",
-        span: "wide",
-      },
       {
         src: "/images/projects/tuki/dashboard-light.webp",
         alt: "Tuki Admin dashboard in the light theme, showing total sales, orders, customers, products, revenue overview, and sales by category",
@@ -577,14 +561,9 @@ export const projects = [
         alt: "DRP Law Firm crest: a gold classical pillar holding the letters D, R, and P",
         caption: "Crest — a pillar, three letters",
         ground: "ink",
-        ratio: "4/3",
-      },
-      {
-        src: "/images/projects/drplawfirm/lockup-forest.png",
-        alt: "DRP Law Firm horizontal lockup with the crest and the DRP LAW FIRM wordmark",
-        caption: "Lockup — crest and wordmark",
-        ground: "ink",
-        ratio: "4/3",
+        ratio: "16/9",
+        span: "wide",
+        inset: true,
       },
       {
         src: "/images/projects/drplawfirm/full-scroll.webp",
@@ -682,18 +661,12 @@ export const projects = [
     galleryCols: 2,
     gallery: [
       {
-        src: "/images/projects/genproject/lockup.png",
-        alt: "Gen Project lockup with the blue and orange G monogram beside the GEN PROJECT wordmark",
-        caption: "Lockup — mark and drawn wordmark",
-        ground: "paper",
-        ratio: "16/9",
-      },
-      {
         src: "/images/projects/genproject/monogram.png",
         alt: "Gen Project monogram: an outer blueprint-blue arc with an inner signal-orange stroke",
         caption: "Monogram — one G, two strokes",
         ground: "paper",
         ratio: "16/9",
+        span: "wide",
       },
     ],
     caseStudy: {
@@ -784,25 +757,11 @@ export const projects = [
     galleryCols: 2,
     gallery: [
       {
-        src: "/images/projects/soara/lockup.png",
-        alt: "Soara lockup on paper with the two green slashes and the lowercase soara wordmark",
-        caption: "Lockup — two slashes and a drawn wordmark",
-        ground: "paper",
-        ratio: "16/9",
-      },
-      {
         src: "/images/projects/soara/mark.png",
         alt: "Soara mark: two signal-green parallelograms leaning the same way",
         caption: "Mark — two strokes, one angle",
         ground: "ink",
         ratio: "16/9",
-      },
-      {
-        src: "/images/projects/soara/lockup-reverse.png",
-        alt: "Soara reverse lockup with the white wordmark and signal-green mark on ink",
-        caption: "Reverse — neon on ink",
-        ground: "ink",
-        ratio: "16/6",
         span: "wide",
       },
     ],

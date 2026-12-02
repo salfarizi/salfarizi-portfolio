@@ -187,8 +187,13 @@ count on the right — used to read a 23-screen app as chapters instead of a wal
 
 Items with a portrait screen ratio (`"9/19"`, `"9/16"`) skip the card frame: the
 image sits directly on the page with rounded corners and a soft shadow, so a
-long screen gallery stays airy. Everything else — lockups, boards, dashboards —
-keeps the bordered tile, which gives brand artwork a defined edge.
+long screen gallery stays airy. Everything else — marks, boards, dashboards —
+keeps the bordered tile, which gives the artwork a defined edge.
+
+Section 06 shows the work itself only: screens, boards, and a single mark where
+the project is an identity. Lockup tiles that just repeat the wordmark already
+shown on the cover were removed from every project so the page does not restate
+the same logo three times.
 
 Every project uses a 1920×1080 cover generated in the poster style of the
 portfolio deck. Keep the PNG source in `public/images/projects/` and reference
