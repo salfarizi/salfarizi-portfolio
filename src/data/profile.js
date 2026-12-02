@@ -1,21 +1,24 @@
 /**
  * Central profile configuration.
  * Every value here is editable. Replace placeholder URLs, email, and portrait.
+ * Synced with the "Portfolio 2026" deck (slides 02, 03, 34, 35).
  */
 export const profile = {
   name: "Salman Alfarizi",
   displayName: ["SALMAN", "ALFARIZI"],
   title: "UI/UX Designer & Creative Designer",
-  availability: "Available for New Projects",
+  availability: "Open to work · 2026",
   availabilityShort: "Available",
-  location: "Based in Indonesia",
+  location: "Tasikmalaya, Indonesia · remote or on-site",
+  experienceYears: "2+",
   description:
-    "Designing thoughtful digital experiences and visual identities that balance aesthetics, usability, and purpose.",
+    "UI/UX designer with 2+ years turning complex workflows into interfaces people can use without thinking. Product design, design systems, and visual identity — from the first wireframe to the screen that ships.",
   about:
-    "I'm Salman Alfarizi, a multidisciplinary designer with an interest in creating meaningful digital experiences. My work combines user-centered thinking, visual storytelling, and a practical understanding of frontend development.",
+    "I'm Salman Alfarizi, a UI/UX and creative designer working across product design, design systems, and visual identity. I ask why before what, then build the structure and refine the details until the experience feels effortless.",
 
-  // Placeholder email — replace with the real address.
   email: "lssalman32@gmail.com",
+  whatsapp: "+62 895 3281 78276",
+  whatsappHref: "https://wa.me/62895328178276",
 
   // Downloadable CV. Replace the file at /public/cv/Salman-Alfarizi-CV.pdf
   // whenever the CV is updated.
@@ -28,7 +31,6 @@ export const profile = {
   portrait: "/images/portrait.webp",
   portraitAlt: "Portrait of Salman Alfarizi",
 
-  // Placeholder social URLs — replace with real profile links.
   socials: [
     { label: "Dribbble", icon: "dribbble", href: "https://dribbble.com/Salfarizi" },
     {
@@ -50,25 +52,38 @@ export const profile = {
 
   skills: [
     "UI/UX Design",
-    "Interaction Design",
-    "Design Systems",
+    "Design System",
     "Wireframing",
     "Prototyping",
-    "Visual Design",
-    "Graphic Design",
-    "Video Editing",
-    "Frontend Development",
+    "User Flow",
+    "Brand Identity",
+    "Social Content",
   ],
 
-  tools: [
-    "Figma",
-    "Affinity Designer",
-    "Photoshop",
-    "Illustrator",
-    "Premiere Pro",
-    "After Effects",
-    "React",
-    "Tailwind CSS",
-    "AI-assisted design tools",
+  tools: {
+    design: [
+      "Figma",
+      "Illustrator",
+      "Photoshop",
+      "After Effects",
+      "Canva",
+      "Affinity",
+      "CapCut",
+    ],
+    web: ["React", "Laravel", "HTML & CSS", "JavaScript", "Git"],
+    management: ["Notion", "Trello", "Jira"],
+  },
+
+  languages: [
+    { name: "Indonesian", level: "Native" },
+    { name: "English", level: "Professional working" },
   ],
+
+  education: {
+    degree: "Bachelor of Informatics Engineering",
+    school: "Universitas Perjuangan Tasikmalaya",
+    period: "2019 — 2024",
+    gpa: "3.83 / 4.00",
+    note: "Focus on branding, digital media and visual communication. Head of Videography, Liga Film Mahasiswa, 2019–2023.",
+  },
 };

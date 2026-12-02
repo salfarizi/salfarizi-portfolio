@@ -1,42 +1,35 @@
 /**
- * Editable services data.
+ * Editable services data — synced with the "Portfolio 2026" deck (slide 35).
  * Keep descriptions short and specific. Add or remove entries freely —
  * the navigation count is defined in src/components/NavLinks.jsx.
  */
 export const services = [
   {
     number: "01",
-    title: "UI/UX Design",
+    title: "Product UI/UX",
     description:
-      "Research-led interfaces that turn complex flows into clear, usable experiences from early structure to polished screens.",
-    deliverables: ["Research", "User flows", "Wireframes", "UI design"],
+      "Research-led flows, wireframes, and high-fidelity screens that turn complex workflows into interfaces people can use without thinking.",
+    deliverables: ["User flows", "Wireframes", "Hi-fi UI", "Prototype"],
   },
   {
     number: "02",
-    title: "Product Design",
+    title: "Design Systems",
     description:
-      "End-to-end product thinking that connects user needs, business intent, and a coherent visual system.",
-    deliverables: ["Discovery", "Prototyping", "Design systems", "Handoff"],
+      "Tokens, components, and documentation that keep a product consistent while it grows — and make handoff to developers uneventful.",
+    deliverables: ["Tokens", "Components", "Documentation", "Handoff"],
   },
   {
     number: "03",
-    title: "Graphic Design",
+    title: "Brand & Content",
     description:
-      "Visual identities, editorial layouts, and brand assets built on strong typographic systems and thoughtful composition.",
-    deliverables: ["Identity", "Editorial", "Typography", "Art direction"],
+      "Identity, art direction, and social content that give a product one voice across the app, the feed, and the launch campaign.",
+    deliverables: ["Identity", "Art direction", "Social content", "Launch"],
   },
   {
     number: "04",
-    title: "Frontend Development",
+    title: "Web & AI",
     description:
-      "Design-to-code implementation with React and Tailwind CSS, focused on responsive detail, motion, and accessibility.",
-    deliverables: ["React", "Tailwind CSS", "Responsive UI", "Motion"],
-  },
-  {
-    number: "05",
-    title: "Video Editing",
-    description:
-      "Story-driven edits for campaigns, events, and social content from pacing and color grading to audio and motion transitions.",
-    deliverables: ["Video editing", "Color grading", "Videography", "Motion"],
+      "Design-to-code implementation with React and Laravel, plus AI-assisted workflows for the repetitive parts of production.",
+    deliverables: ["React", "Laravel", "Responsive UI", "AI workflows"],
   },
 ];

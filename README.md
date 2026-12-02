@@ -1,7 +1,7 @@
 # Salman Alfarizi — Portfolio
 
 A premium, single-page portfolio for a UI/UX and creative designer, with a
-focused case-study system for seven selected projects. The design is monochrome
+focused case-study system for six selected projects. The design is monochrome
 and editorial: oversized type, a centered portrait, generous whitespace, and a
 restrained green availability accent.
 
@@ -11,8 +11,9 @@ restrained green availability accent.
   grayscale-to-color hover (tap to toggle on touch), availability status, social
   links, downloadable CV, and a direct contact call to action.
 - **Selected works** — asymmetric desktop grid, grayscale project artwork that
-  reveals color on hover, a cursor-following preview on desktop, and seven full
-  case-study routes (four digital products and three identity projects).
+  reveals color on hover, a cursor-following preview on desktop, per-project
+  metrics and accent colours, and six full case-study routes (four product
+  projects and two identity projects).
 - **Case studies** — Overview, Background, Problem, Goals, Process, Wireframes,
   Final UI, and Outcome, plus next-project navigation.
 - **Playground** — a masonry gallery for photography, motion, and visual studies,
@@ -78,7 +79,7 @@ public/
     og-image.png, og-image.svg
     profile-placeholder.svg
     portrait.webp             # optimized hero portrait (~100 KB)
-    projects/                 # project artwork (PNG screenshots + 3 SVG logos)
+    projects/                 # 1920×1080 covers + per-project gallery artwork
     gallery/                  # six playground visuals (placeholders)
 scripts/
   prerender.mjs               # static routes, per-project OG images, sitemap, 404
@@ -152,14 +153,24 @@ Edit `src/data/projects.js`. Each entry supports:
 ```js
 {
   slug, title, category, description, tags, image, imageAlt,
-  role, timeline,
-  imageWidth, imageHeight,   // optional — intrinsic size, defaults to 1200×900
-  year,                     // optional — hidden in the UI when omitted
-  kind: "logo",             // optional — switches to logo exploration tiles
+  role, timeline, tagline,
+  imageWidth, imageHeight,   // optional — intrinsic size, defaults to 1920×1080
+  finalImage, finalImageWidth, finalImageHeight,
+                             // optional — artwork for the "Final UI" section
+  year,                      // optional — hidden in the UI when omitted
+  kind: "logo",              // optional — keeps logo gallery tiles on paper
+  accent,                    // optional — hex used for the card dot + highlights
+  metrics: [{ value, label }],   // optional — hidden when omitted
+  palette: [{ name, hex, role }],// optional — palette strip in the sidebar
+  type: { family, scale, note }, // optional — typography sidebar block
+  galleryCols: 2,            // optional — 2 or 3 columns, defaults to 3
+  galleryMobileCols: 2,      // optional — 2 columns on phones for portrait screens
+  gallery: [{ src, alt, caption, ratio, ground, tint, span, inset, group }],
+                             // optional — real artwork for section 06
   caseStudy: {
     overview, background, problem, goals: [],
     process: [{ title, description }],
-    wireframes: [],
+    wireframes: [],         // fallback tiles when gallery is missing
     explorationTitle,       // optional, defaults to "Wireframes"
     finalTitle,             // optional, defaults to "Final UI"
     finalUiCaption, outcome,
@@ -167,9 +178,21 @@ Edit `src/data/projects.js`. Each entry supports:
 }
 ```
 
-The four digital-product entries use real 1920×1080 screenshots. Keep the PNG
-source in `public/images/projects/` and reference the generated `.webp` in
-`projects.js`:
+Gallery items are transparent logo PNGs or UI screenshots, so each one carries
+its own framing: `ratio` (`"16/9"`, `"4/3"`, `"1/1"`, `"3/4"`, `"9/19"`, …), `ground`
+(`"paper"` or `"ink"`), `tint` for a custom hex ground, `span: "wide"` to fill the
+row, and `inset` to shrink a mark that would otherwise touch the tile edges.
+Consecutive items that share a `group` render under one label, with the group's
+count on the right — used to read a 23-screen app as chapters instead of a wall.
+
+Items with a portrait screen ratio (`"9/19"`, `"9/16"`) skip the card frame: the
+image sits directly on the page with rounded corners and a soft shadow, so a
+long screen gallery stays airy. Everything else — lockups, boards, dashboards —
+keeps the bordered tile, which gives brand artwork a defined edge.
+
+Every project uses a 1920×1080 cover generated in the poster style of the
+portfolio deck. Keep the PNG source in `public/images/projects/` and reference
+the generated `.webp` in `projects.js`:
 
 ```js
 image: "/images/projects/meatmap.webp",
@@ -179,16 +202,15 @@ imageHeight: 1080,
 
 `scripts/optimize-images.mjs` regenerates the WebP whenever the PNG is newer, so
 replacing `meatmap.png` and restarting dev (or rebuilding) is enough. Generated
-`.webp` files are gitignored. The three identity projects still use SVG concept
-artwork (1200×675).
+`.webp` files are gitignored. Supporting artwork — logos, marks, app icons, and
+UI screens — lives in `public/images/projects/<slug>/` and is referenced from
+`gallery`, the "Final UI" image (`<slug>/final.webp`), and the case-study
+sidebar.
 
-Cards render artwork in a 16:9 frame. Screenshots use `object-cover`; logo
-projects use `object-contain`, so a logo board is never cropped. The project
-detail hero always shows the full image.
-
-The current narrative copy is **placeholder content** written to demonstrate the
-template. Replace it with the real process and outcomes. Do not add metrics,
-client names, or testimonials unless they are verifiable.
+Cards render artwork in a 16:9 frame with `object-contain`, so the full poster
+stays visible at every width; the project detail hero always shows the full
+image. Copy, metrics, and role lists are synced with the "Portfolio 2026" deck —
+update the deck and this file together.
 
 ### Playground
 
@@ -201,10 +223,10 @@ photography or motion stills (WebP/AVIF recommended).
 
 ### Services and experience
 
-- `src/data/services.js` — five services with deliverables.
+- `src/data/services.js` — four services with deliverables.
 - `src/data/experience.js` — six roles with periods and descriptions.
 
-The nav counts (`Work [07]`, `Services [05]`, `Experience [06]`) are defined in
+The nav counts (`Work [06]`, `Services [04]`, `Experience [06]`) are defined in
 `src/components/NavLinks.jsx`. Update them if you add or remove entries.
 
 ### Colors and type
@@ -309,13 +331,9 @@ directory indexes and a `404.html` fallback.
 The following are intentionally replaceable and should be reviewed before the
 site goes live:
 
-- Three logo concept artworks in `public/images/projects/` (GarasiSeken,
-  Genproject, DRP Law Firm) — replace with the real marks when available.
-- `imageAlt` copy for the four project screenshots — describe what each shot
-  actually shows.
 - Six playground visuals in `public/images/gallery/`.
 - The CV at `public/cv/Salman-Alfarizi-CV.pdf`.
-- Case-study narrative copy and experience periods/descriptions.
+- Experience periods and descriptions.
 - Email address and social profile URLs.
 - Canonical, Open Graph, and JSON-LD URLs (update `SITE_URL` before deploying to
   a different domain).

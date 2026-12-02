@@ -9,5 +9,5 @@
 export const siteMeta = {
   title: "Salman Alfarizi — UI/UX Designer & Creative Designer",
   description:
-    "Personal portfolio of Salman Alfarizi, showcasing digital product design, UI/UX, graphic design, video editing, and creative projects.",
+    "Personal portfolio of Salman Alfarizi — UI/UX designer working across product design, design systems, and visual identity. Six selected projects from 2025–2026.",
 };

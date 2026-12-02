@@ -6,7 +6,6 @@ import Reveal from "../components/Reveal";
 import { getNextProject, getProjectBySlug } from "../data/projects";
 import { profile } from "../data/profile";
 import { usePageMeta } from "../hooks/usePageMeta";
-
 function CaseBlock({ index, title, children }) {
   return (
     <Reveal>
@@ -28,7 +27,28 @@ function CaseBlock({ index, title, children }) {
   );
 }
 
-function WireframeFrame({ label, variant }) {
+/** Same header rhythm, but the content gets the full article width. */
+function CaseBlockWide({ index, title, children }) {
+  return (
+    <Reveal>
+      <section className="border-t border-line pt-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="eyebrow">
+            <span className="text-ink">{index}</span>
+            <span className="mx-2 text-line">/</span>
+            {title}
+          </h2>
+        </div>
+        <div className="mt-5 text-[15px] leading-[1.75] text-secondary">
+          {children}
+        </div>
+      </section>
+    </Reveal>
+  );
+}
+
+/** Fallback tiles for projects without real screens. */
+function WireframeFrame({ label }) {
   return (
     <figure className="border border-line bg-surface p-2">
       <div className="aspect-[3/4] overflow-hidden bg-[#f6f6f6] p-3">
@@ -36,59 +56,11 @@ function WireframeFrame({ label, variant }) {
           <div className="h-1.5 w-7 bg-[#d9d9d9]" />
           <div className="h-1.5 w-3 bg-[#e6e6e6]" />
         </div>
-
-        {variant === 0 ? (
-          <>
-            <div className="mt-4 h-32 bg-[#e9e9e9]" />
-            <div className="mt-3 space-y-2">
-              <div className="h-1.5 w-4/5 bg-[#dedede]" />
-              <div className="h-1.5 w-3/5 bg-[#e8e8e8]" />
-            </div>
-            <div className="mt-6 grid grid-cols-2 gap-2">
-              <div className="h-14 bg-[#ededed]" />
-              <div className="h-14 bg-[#ededed]" />
-            </div>
-            <div className="mt-5 flex justify-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-[#cfcfcf]" />
-              <div className="h-1.5 w-1.5 rounded-full bg-[#e0e0e0]" />
-              <div className="h-1.5 w-1.5 rounded-full bg-[#e0e0e0]" />
-            </div>
-          </>
-        ) : null}
-
-        {variant === 1 ? (
-          <>
-            <div className="mt-4 aspect-[4/3] bg-[#e4e4e4]" />
-            <div className="mt-3 h-2 w-2/3 bg-[#d6d6d6]" />
-            <div className="mt-2 h-1.5 w-1/2 bg-[#e7e7e7]" />
-            <div className="mt-4 space-y-2 border-t border-[#e3e3e3] pt-3">
-              <div className="h-1.5 w-full bg-[#e2e2e2]" />
-              <div className="h-1.5 w-5/6 bg-[#e8e8e8]" />
-              <div className="h-1.5 w-2/3 bg-[#e8e8e8]" />
-            </div>
-            <div className="mt-4 h-7 w-24 bg-[#d6d6d6]" />
-          </>
-        ) : null}
-
-        {variant === 2 ? (
-          <>
-            <div className="mt-4 h-2 w-1/2 bg-[#d6d6d6]" />
-            <div className="mt-4 space-y-2">
-              {[0, 1, 2, 3].map((row) => (
-                <div
-                  key={row}
-                  className="flex items-center gap-2 border-b border-[#e7e7e7] pb-2"
-                >
-                  <div className="h-8 w-8 shrink-0 bg-[#e4e4e4]" />
-                  <div className="flex-1 space-y-1.5">
-                    <div className="h-1.5 w-3/4 bg-[#dcdcdc]" />
-                    <div className="h-1 w-1/2 bg-[#ebebeb]" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        ) : null}
+        <div className="mt-4 h-32 bg-[#e9e9e9]" />
+        <div className="mt-3 space-y-2">
+          <div className="h-1.5 w-4/5 bg-[#dedede]" />
+          <div className="h-1.5 w-3/5 bg-[#e8e8e8]" />
+        </div>
       </div>
       <figcaption className="mt-2 px-1 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
         {label}
@@ -97,54 +69,94 @@ function WireframeFrame({ label, variant }) {
   );
 }
 
-/**
- * Exploration tiles for identity projects. Wireframe-style placeholders would
- * misrepresent logo work, so these show abstract mark, wordmark, and
- * application studies instead.
- */
-function LogoStudyFrame({ label, variant }) {
+/** Gallery items can carry a `group`; consecutive items form one block. */
+function groupGallery(items) {
+  return items.reduce((groups, item) => {
+    const name = item.group ?? null;
+    const last = groups[groups.length - 1];
+    if (!last || last.name !== name) {
+      groups.push({ name, items: [item] });
+    } else {
+      last.items.push(item);
+    }
+    return groups;
+  }, []);
+}
+
+const RATIO_CLASS = {
+  "1/1": "aspect-square",
+  "3/4": "aspect-[3/4]",
+  "4/3": "aspect-[4/3]",
+  "3/2": "aspect-[3/2]",
+  "16/9": "aspect-[16/9]",
+  "16/10": "aspect-[16/10]",
+  "16/6": "aspect-[16/6]",
+  "9/16": "aspect-[9/16]",
+  "9/19": "aspect-[9/19]",
+};
+
+/** Portrait app screens sit straight on the page instead of inside a card. */
+const SCREEN_RATIOS = new Set(["9/19", "9/16"]);
+
+function isScreen(item) {
+  return SCREEN_RATIOS.has(item.ratio ?? "");
+}
+
+function GalleryTile({ item, defaultGround, span }) {
+  const wide = item.span === "wide";
+  const ground = item.ground ?? defaultGround;
+  const groundClass = item.tint
+    ? ""
+    : ground === "paper"
+      ? "bg-[#f6f6f6]"
+      : "bg-[#0f0f10]";
+  const ratioClass = RATIO_CLASS[item.ratio ?? (wide ? "16/10" : "3/4")];
+  const padding = wide ? "p-6" : "p-4";
+
+  if (isScreen(item)) {
+    return (
+      <figure className={wide ? span : ""}>
+        <div className="overflow-hidden rounded-[20px] bg-[#0f0f10] shadow-[0_18px_44px_-26px_rgba(23,23,23,0.55)] ring-1 ring-black/[0.06] transition-shadow duration-500 hover:shadow-[0_26px_60px_-28px_rgba(23,23,23,0.5)]">
+          <img
+            src={item.src}
+            alt={item.alt}
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        {item.caption ? (
+          <figcaption className="mt-3 px-0.5 text-[10px] font-medium uppercase leading-relaxed tracking-[0.14em] text-muted">
+            {item.caption}
+          </figcaption>
+        ) : null}
+      </figure>
+    );
+  }
+
   return (
-    <figure className="border border-line bg-surface p-2">
-      <div className="flex aspect-[3/4] items-center justify-center overflow-hidden bg-[#f6f6f6] p-6">
-        {variant === 0 ? (
-          <svg viewBox="0 0 120 120" className="h-28 w-28" aria-hidden="true">
-            <circle
-              cx="60"
-              cy="60"
-              r="38"
-              fill="none"
-              stroke="#1b1b19"
-              strokeWidth="5"
-            />
-            <circle cx="60" cy="60" r="16" fill="#1b1b19" />
-          </svg>
-        ) : null}
-
-        {variant === 1 ? (
-          <svg viewBox="0 0 120 120" className="w-28" aria-hidden="true">
-            <rect x="14" y="38" width="92" height="10" fill="#1b1b19" />
-            <rect x="14" y="56" width="64" height="10" fill="#1b1b19" />
-            <rect
-              x="14"
-              y="74"
-              width="42"
-              height="10"
-              fill="#1b1b19"
-              opacity="0.35"
-            />
-          </svg>
-        ) : null}
-
-        {variant === 2 ? (
-          <div className="grid w-28 grid-cols-2 gap-2" aria-hidden="true">
-            <div className="aspect-square bg-[#1b1b19]" />
-            <div className="aspect-square border border-[#1b1b19] bg-white" />
-          </div>
-        ) : null}
+    <figure
+      className={`border border-line bg-surface p-2 ${wide ? span : ""}`}
+    >
+      <div
+        className={`flex items-center justify-center overflow-hidden ${padding} ${ratioClass} ${groundClass}`}
+        style={item.tint ? { backgroundColor: item.tint } : undefined}
+      >
+        <img
+          src={item.src}
+          alt={item.alt}
+          className={`h-full w-full object-contain ${
+            item.inset ? "max-h-[70%] max-w-[70%]" : ""
+          }`}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
-      <figcaption className="mt-2 px-1 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
-        {label}
-      </figcaption>
+      {item.caption ? (
+        <figcaption className="mt-2 px-1 text-[10px] font-medium uppercase leading-relaxed tracking-[0.14em] text-muted">
+          {item.caption}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
@@ -183,6 +195,7 @@ export default function ProjectDetail() {
 
   const nextProject = getNextProject(project.slug);
   const { caseStudy } = project;
+  const accent = project.accent;
 
   return (
     <div className="min-h-screen">
@@ -211,6 +224,18 @@ export default function ProjectDetail() {
               <h1 className="mt-4 text-[clamp(2.75rem,8.5vw,8.5rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
                 {project.title}
               </h1>
+              {project.tagline ? (
+                <p className="mt-4 flex items-baseline gap-3 text-[clamp(1.05rem,1.6vw,1.35rem)] leading-snug tracking-[-0.02em] text-secondary">
+                  {accent ? (
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 translate-y-[-0.15em] rounded-full"
+                      style={{ backgroundColor: accent }}
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  {project.tagline}
+                </p>
+              ) : null}
             </div>
 
             <div className="lg:col-span-4">
@@ -238,13 +263,35 @@ export default function ProjectDetail() {
               src={project.image}
               alt={project.imageAlt}
               className="h-auto w-full"
-              width={project.imageWidth ?? 1200}
-              height={project.imageHeight ?? 675}
+              width={project.imageWidth ?? 1920}
+              height={project.imageHeight ?? 1080}
               loading="eager"
               decoding="async"
               fetchPriority="high"
             />
           </div>
+
+          {project.metrics?.length ? (
+            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 sm:grid-cols-3">
+              {project.metrics.map((metric) => (
+                <li key={metric.label}>
+                  {accent ? (
+                    <span
+                      className="mb-3 block h-1 w-8"
+                      style={{ backgroundColor: accent }}
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className="block text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
+                    {metric.value}
+                  </span>
+                  <span className="mt-2 block text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+                    {metric.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           <div className="mt-14 grid gap-12 border-t border-line pt-10 lg:grid-cols-12 lg:gap-8">
             <aside className="self-start lg:sticky lg:top-24 lg:col-span-3">
@@ -263,7 +310,43 @@ export default function ProjectDetail() {
                     {project.tags.join(", ")}
                   </dd>
                 </div>
+                {project.type ? (
+                  <div>
+                    <dt className="eyebrow">Typography</dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-ink">
+                      {project.type.family}
+                    </dd>
+                    <dd className="mt-1 text-xs leading-relaxed text-secondary">
+                      {project.type.scale}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
+
+              {project.palette?.length ? (
+                <div className="mt-8 border-t border-line pt-6">
+                  <p className="eyebrow">Palette</p>
+                  <ul className="mt-3 space-y-2.5">
+                    {project.palette.map((token) => (
+                      <li key={token.hex} className="flex items-center gap-3">
+                        <span
+                          className="h-6 w-6 shrink-0 rounded-full border border-line"
+                          style={{ backgroundColor: token.hex }}
+                          aria-hidden="true"
+                        />
+                        <span className="min-w-0">
+                          <span className="block text-xs text-ink">
+                            {token.name}
+                          </span>
+                          <span className="block text-[10px] uppercase tracking-[0.12em] text-muted">
+                            {token.hex}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </aside>
 
             <div className="space-y-14 lg:col-span-8 lg:col-start-5 lg:space-y-20">
@@ -322,31 +405,79 @@ export default function ProjectDetail() {
                 index="06"
                 title={caseStudy.explorationTitle ?? "Wireframes"}
               >
-                <div className="grid gap-3 sm:grid-cols-3">
-                  {caseStudy.wireframes.map((label, index) => {
-                    const Frame =
-                      project.kind === "logo" ? LogoStudyFrame : WireframeFrame;
-
-                    return (
-                      <Frame key={label} label={label} variant={index} />
-                    );
-                  })}
-                </div>
+                {project.gallery?.length ? (
+                  <div className="space-y-10">
+                    {groupGallery(project.gallery).map((group) => {
+                      const screens = group.items.filter(isScreen).length;
+                      return (
+                        <div key={group.name ?? "all"}>
+                          {group.name ? (
+                            <p className="mb-4 flex items-baseline gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+                              <span className="text-ink">{group.name}</span>
+                              <span className="h-px flex-1 bg-line" />
+                              <span>
+                                {String(group.items.length).padStart(2, "0")}
+                              </span>
+                            </p>
+                          ) : null}
+                          <div
+                            className={`grid ${
+                              screens
+                                ? "gap-x-4 gap-y-9"
+                                : "gap-3"
+                            } ${
+                              project.galleryCols === 2
+                                ? "grid-cols-1 sm:grid-cols-2"
+                                : project.galleryMobileCols === 2
+                                  ? "grid-cols-2 xl:grid-cols-3"
+                                  : "grid-cols-1 sm:grid-cols-3"
+                            }`}
+                          >
+                            {group.items.map((item) => (
+                              <GalleryTile
+                                key={item.src}
+                                item={item}
+                                defaultGround={
+                                  project.kind === "logo" ? "paper" : "ink"
+                                }
+                                span={
+                                  project.galleryCols === 2
+                                    ? "sm:col-span-2"
+                                    : project.galleryMobileCols === 2
+                                      ? "col-span-2 xl:col-span-3"
+                                      : "sm:col-span-3"
+                                }
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {caseStudy.wireframes.map((label) => (
+                      <WireframeFrame key={label} label={label} />
+                    ))}
+                  </div>
+                )}
               </CaseBlock>
 
-              <CaseBlock index="07" title={caseStudy.finalTitle ?? "Final UI"}>
+              <CaseBlockWide index="07" title={caseStudy.finalTitle ?? "Final UI"}>
                 <figure>
-                  <div className="border border-line bg-surface p-2">
+                  <div className="overflow-hidden rounded-[2px] border border-line bg-surface p-2">
                     <img
-                      src={project.image}
+                      src={project.finalImage ?? project.image}
                       alt={`${project.title} ${
                         project.kind === "logo"
                           ? "final logo artwork"
                           : "final interface artwork"
                       }`}
                       className="h-auto w-full"
-                      width={project.imageWidth ?? 1200}
-                      height={project.imageHeight ?? 675}
+                      width={project.finalImageWidth ?? project.imageWidth ?? 1920}
+                      height={
+                        project.finalImageHeight ?? project.imageHeight ?? 1080
+                      }
                       loading="lazy"
                       decoding="async"
                     />
@@ -355,7 +486,7 @@ export default function ProjectDetail() {
                     {caseStudy.finalUiCaption}
                   </figcaption>
                 </figure>
-              </CaseBlock>
+              </CaseBlockWide>
 
               <CaseBlock index="08" title="Outcome">
                 <p>{caseStudy.outcome}</p>

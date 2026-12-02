@@ -58,16 +58,44 @@ export default function About() {
 
               <div>
                 <h3 className="eyebrow">Tools</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {profile.tools.map((tool) => (
-                    <li
-                      key={tool}
-                      className="border border-line px-2.5 py-1.5 text-[11px] text-secondary"
-                    >
-                      {tool}
-                    </li>
+                <div className="mt-4 space-y-4">
+                  {Object.entries(profile.tools).map(([group, items]) => (
+                    <div key={group}>
+                      <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-muted">
+                        {group}
+                      </p>
+                      <ul className="mt-2 flex flex-wrap gap-2">
+                        {items.map((tool) => (
+                          <li
+                            key={tool}
+                            className="border border-line px-2.5 py-1.5 text-[11px] text-secondary"
+                          >
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
+                </div>
+
+                {profile.languages?.length ? (
+                  <div className="mt-8 border-t border-line pt-5">
+                    <p className="eyebrow">Languages</p>
+                    <ul className="mt-2 space-y-1">
+                      {profile.languages.map((language) => (
+                        <li
+                          key={language.name}
+                          className="flex items-baseline justify-between gap-4 text-[13px] text-ink/80"
+                        >
+                          <span>{language.name}</span>
+                          <span className="text-[10px] uppercase tracking-[0.14em] text-muted">
+                            {language.level}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
                 <div className="mt-8 border-t border-line pt-5">
                   <p className="eyebrow">Approach</p>

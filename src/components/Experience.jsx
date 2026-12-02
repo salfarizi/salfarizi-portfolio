@@ -24,6 +24,11 @@ export default function Experience() {
                     ) : null}
                     {item.period}
                   </p>
+                  {item.field ? (
+                    <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-muted/70">
+                      {item.field}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="md:col-span-4">

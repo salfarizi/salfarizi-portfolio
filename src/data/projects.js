@@ -1,360 +1,715 @@
 /**
- * Editable project data.
- *
- * The artwork files in /public/images/projects/ are project-specific SVG
- * concept mockups. Replace them with real project imagery (ideally WebP/AVIF,
- * around 1600×1200) when available. The narrative copy below is a documented
- * placeholder — refine it with the real process and outcomes.
+ * Editable project data — synced with the "Portfolio 2026" deck.
  *
  * Fields:
  *   slug, title, category, year, description, tags, image, imageAlt,
- *   role, timeline, caseStudy
+ *   role, timeline, tagline, metrics, accent, palette, type, gallery,
+ *   caseStudy
  *   kind            — optional, "logo" for identity projects
+ *   finalImage / finalImageWidth / finalImageHeight
+ *                   — optional, artwork for the "Final UI" section
  *   explorationTitle / finalTitle — optional section labels
  *
  * `year` is optional: when omitted, the UI hides it everywhere.
- * Do not add metrics or testimonials unless they can be verified.
+ * `metrics`, `palette`, `type`, and `gallery` are all optional: sections that
+ * depend on them hide themselves when the data is missing.
+ *
+ * Gallery items accept `span: "wide"` for a full-width tile, `ground` of
+ * "paper" or "ink" for the tile backdrop, `tint` for a custom hex ground, and
+ * `group` to stack consecutive items under one label.
  */
 export const projects = [
   {
+    slug: "garasiseken",
+    title: "GarasiSeken",
+    category: "Brand & Mobile App",
+    year: "2025",
+    tagline: "Used cars, made clear.",
+    description:
+      "A used-car marketplace built on three promises: search-first, photo-first, and trust by design. Verified listings, open pricing, real photos, and a direct line to the seller.",
+    tags: ["Brand Identity", "UI/UX", "Design System", "Mobile App"],
+    image: "/images/projects/garasiseken.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    finalImage: "/images/projects/garasiseken/final.webp",
+    finalImageWidth: 1400,
+    finalImageHeight: 1000,
+    imageAlt:
+      "GarasiSeken cover: the red grille-monogram lockup, the title and tagline, three phone screens for seller chat, home feed, and vehicle detail, and the 23-screens / 16-components metrics",
+    role: "Brand & logo, browse, sell flow, design system",
+    timeline: "2025",
+    accent: "#E62129",
+    metrics: [
+      { value: "23", label: "Screens" },
+      { value: "16", label: "Components" },
+      { value: "7", label: "Sell steps" },
+    ],
+    type: {
+      family: "Plus Jakarta Sans",
+      scale: "800 display · 600 title & label · 400 body",
+      note: "One family, five weights. Numbers stay tabular so distance and price columns line up.",
+    },
+    palette: [
+      { name: "Signal red", hex: "#E62129", role: "CTA, price, verified badge" },
+      { name: "Red soft", hex: "#FFF0F0", role: "Chips, highlights, empty states" },
+      { name: "Ground", hex: "#F4F4F5", role: "Screens, sheets, card wells" },
+      { name: "Ink", hex: "#202124", role: "Text, icons, wordmark" },
+    ],
+    galleryCols: 3,
+    galleryMobileCols: 2,
+    gallery: [
+      {
+        src: "/images/projects/garasiseken/screen-splash.webp",
+        alt: "GarasiSeken splash screen with the wordmark and the line “Jual beli mobil bekas, lebih jelas dan terpercaya”",
+        caption: "Splash — the promise before the product: clear, verified, transparent",
+        group: "Brand & entry",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-onboarding.webp",
+        alt: "GarasiSeken onboarding screen with verified-listing messaging and the 12,480 live listings, 250 dealers, and 4.9 rating stats",
+        caption: "Onboarding — verification first, then 12,480 live listings",
+        group: "Brand & entry",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-masuk.webp",
+        alt: "GarasiSeken sign-in screen with phone and password fields, remember-me, Google and Apple sign-in",
+        caption: "Masuk — phone and password, with social sign-in as a shortcut",
+        group: "Brand & entry",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-daftar.webp",
+        alt: "GarasiSeken registration screen with name, phone, email, password, and consent fields",
+        caption: "Daftar — four fields, one consent, under a minute",
+        group: "Brand & entry",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-lupa-sandi.webp",
+        alt: "GarasiSeken password reset screen offering an SMS or WhatsApp code to the registered number",
+        caption: "Lupa sandi — reset by SMS or WhatsApp, same number",
+        group: "Brand & entry",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-verifikasi-otp.webp",
+        alt: "GarasiSeken OTP screen with six code boxes, a resend timer, and a numeric keypad",
+        caption: "Verifikasi OTP — six digits, auto-advance keypad, resend timer",
+        group: "Brand & entry",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-beranda.webp",
+        alt: "GarasiSeken home screen with location, editor's pick carousel, body-type shortcuts, and verified dealer cards",
+        caption: "Beranda — editor's picks, body-type shortcuts, and verified dealers",
+        group: "Browse & contact",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-hasil-pencarian.webp",
+        alt: "GarasiSeken search results for HR-V showing 128 cars found and a relevance sort",
+        caption: "Hasil pencarian — 128 cars for “HR-V”, relevance first",
+        group: "Browse & contact",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-filter.webp",
+        alt: "GarasiSeken filter sheet with brand, price range, year range, transmission, and body-type controls",
+        caption: "Filter — price, year, transmission, and body type in one sheet",
+        group: "Browse & contact",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-detail.webp",
+        alt: "GarasiSeken vehicle detail screen for a Honda HR-V 1.5 SE with photo counter, price, specs, description, and seller",
+        caption: "Detail kendaraan — twelve photos, specs, location, and a direct line to the seller",
+        group: "Browse & contact",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-favorit.webp",
+        alt: "GarasiSeken saved-cars screen listing eight favourites with a price-alert toggle",
+        caption: "Favorit — saved cars with price-drop alerts",
+        group: "Browse & contact",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-chat.webp",
+        alt: "GarasiSeken seller chat with the listing card, quick replies, photo messages, and a message composer",
+        caption: "Chat penjual — listing context, quick replies, and photo sharing",
+        group: "Browse & contact",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-jual-1-data.webp",
+        alt: "GarasiSeken sell flow step one asking for vehicle data with a save-draft action",
+        caption: "Langkah 1 — Data kendaraan: start from the STNK, save a draft",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-jual-2-spesifikasi.webp",
+        alt: "GarasiSeken sell flow step two collecting year, mileage, transmission, fuel, and body type",
+        caption: "Langkah 2 — Spesifikasi: year, mileage, transmission, fuel, body",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-jual-3-harga.webp",
+        alt: "GarasiSeken sell flow step three setting one open asking price with a negotiation toggle",
+        caption: "Langkah 3 — Harga: one open price, no “call for price”",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-jual-4-deskripsi.webp",
+        alt: "GarasiSeken sell flow step four with description prompts and a condition checklist",
+        caption: "Langkah 4 — Deskripsi & kondisi: prompts, not a blank box",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-jual-5-foto.webp",
+        alt: "GarasiSeken sell flow step five photo upload grid with cover photo, twelve-photo target, and photo tips",
+        caption: "Langkah 5 — Foto: cover, four angles, interior, no filters",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-jual-6-penjual.webp",
+        alt: "GarasiSeken sell flow step six collecting seller identity and verification details",
+        caption: "Langkah 6 — Data penjual: the verification behind the badge",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-jual-7-tinjau.webp",
+        alt: "GarasiSeken sell flow step seven reviewing the finished listing before submission",
+        caption: "Langkah 7 — Tinjau & terbitkan: one last look before review",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-preview.webp",
+        alt: "GarasiSeken listing preview showing the buyer's view with edit action and a 1×24 hour review note",
+        caption: "Preview iklan — the buyer's view before it goes live",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-iklan-saya.webp",
+        alt: "GarasiSeken my-listings screen with active, pending, and sold tabs plus seven-day performance stats",
+        caption: "Iklan saya — active, pending, and sold listings with 7-day performance",
+        group: "Sell & publish",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-notifikasi.webp",
+        alt: "GarasiSeken notification feed grouped by listing, chat, price, and promo with today and yesterday sections",
+        caption: "Notifikasi — listing approval, seller replies, and price drops",
+        group: "Updates & profile",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/garasiseken/screen-profil.webp",
+        alt: "GarasiSeken profile screen with listing, sold, and favourite counts and seller verification progress",
+        caption: "Profil — saved cars, chats, and seller verification progress",
+        group: "Updates & profile",
+        ground: "ink",
+        ratio: "9/19",
+      },
+    ],
+    caseStudy: {
+      overview:
+        "GarasiSeken is a used-car marketplace built on three promises: search-first, photo-first, and trust by design. The work covers the whole product — the brand and monogram, the browse and compare flows, the seven-step sell flow, and the 16-component design system it all sits on.",
+      background:
+        "Buying a used car is a trust problem before it is a design problem. Listings hide the price, photos are borrowed from the brochure, and the seller is a phone number that may not answer. GarasiSeken starts from the opposite premise: a used car should feel as clear as a new one.",
+      problem:
+        "Buyers need to compare real cars, at real prices, from sellers who can be reached — without leaving the app or guessing what a listing actually is. Sellers need a path from photos to a live listing that does not require a laptop.",
+      goals: [
+        "Make search the first thing a buyer can do, not the last.",
+        "Show honest photos and an open price on every listing.",
+        "Carry trust signals — verification, ownership, location — into the card itself.",
+        "Keep the sell flow to seven steps from photos to review.",
+      ],
+      process: [
+        {
+          title: "Brand & logo",
+          description:
+            "The monogram is the front of a car before it is a G and an S: a hexagonal grille with two red wings for headlights, plus a wordmark, app icon, and splash screen.",
+        },
+        {
+          title: "Browse",
+          description:
+            "Search, filter, compare, and verify a listing. Filters sit above the results and stay visible, so narrowing never feels like a new screen.",
+        },
+        {
+          title: "Sell",
+          description:
+            "A seven-step flow from vehicle data to review, with each step asking for one decision and a persistent summary of what the listing will look like. Drafts are saved at every step, so photos can come later.",
+        },
+        {
+          title: "Design system",
+          description:
+            "16 components on an 8 pt grid, one typeface in five weights, and a single signal red reserved for action so the photography carries the rest of the colour.",
+        },
+        {
+          title: "Trust by design",
+          description:
+            "Verification badges, ownership count, kilometre and transmission facts, and a direct chat to the seller sit on the card — not behind a detail screen.",
+        },
+      ],
+      explorationTitle: "All 23 screens",
+      finalTitle: "Final UI",
+      finalUiCaption:
+        "Signal red on a neutral ground: the listing leads, red only points at the action. Beranda, detail, and chat share one component set.",
+      outcome:
+        "The result is a marketplace that reads at a glance: 23 screens, 16 components, and a seven-step sell flow on an 8 pt grid. The monogram holds at 20 px in the bottom nav and at 96 px on an ad, with no extra detail inside the grille.",
+    },
+  },
+  {
     slug: "meatmap",
     title: "MeatMap",
-    category: "UI/UX Design",
+    category: "Brand & Mobile App",
     year: "2025",
+    tagline: "Find your flavor, map your way.",
     description:
-      "A mobile-first food discovery concept that helps people find local suppliers, butchers, and specialty cuts nearby.",
-    tags: ["Mobile App", "Research", "UI Design", "Prototype"],
+      "A culinary discovery app that puts the map first: what is busy right now, what is still hidden, and what is worth the trip — all in Bahasa Indonesia, with honest photos and a single coral accent.",
+    tags: ["Creative Direction", "Brand Identity", "UI/UX", "Art Direction"],
     image: "/images/projects/meatmap.webp",
     imageWidth: 1920,
     imageHeight: 1080,
+    finalImage: "/images/projects/meatmap/final.webp",
+    finalImageWidth: 1400,
+    finalImageHeight: 1186,
     imageAlt:
-      "MeatMap concept artwork with a map-led supplier view beside a mobile list of nearby cuts",
-    role: "Product Design, UI/UX",
-    timeline: "Concept project",
+      "MeatMap cover: the pin-and-fork mark with wordmark, the title and tagline, and three app screens for home, map, and place detail",
+    role: "Creative Director, brand & logo, product UI, content",
+    timeline: "2025",
+    accent: "#FF4C61",
+    metrics: [
+      { value: "17", label: "Screens" },
+      { value: "26", label: "Components" },
+      { value: "2", label: "Flows" },
+    ],
+    type: {
+      family: "Plus Jakarta Sans",
+      scale: "800 display · 600 title & label · 400 body",
+      note: "One family, five weights. No second typeface, no all-caps paragraphs.",
+    },
+    palette: [
+      { name: "Coral", hex: "#FF4C61", role: "Buttons, pins, one accent" },
+      { name: "Coral deep", hex: "#D62D4B", role: "Pressed states, price tags" },
+      { name: "Blush", hex: "#FFDDE2", role: "Chips, empty states, highlights" },
+      { name: "Warm white", hex: "#FAF8F8", role: "Screens, sheets, quiet space" },
+    ],
+    galleryCols: 3,
+    galleryMobileCols: 2,
+    gallery: [
+      {
+        src: "/images/projects/meatmap/lockup-reverse.png",
+        alt: "MeatMap reverse lockup with the coral pin-and-fork mark and the white MeatMap wordmark",
+        caption: "Lockup — a pin with a fork cut into it",
+        ground: "ink",
+        ratio: "16/6",
+        span: "wide",
+      },
+      {
+        src: "/images/projects/meatmap/screen-map.webp",
+        alt: "MeatMap explore screen with a city map, coral pins, and a nearby place card",
+        caption: "Explore — the map leads, places follow",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/meatmap/screen-home.webp",
+        alt: "MeatMap home screen with the Lagi pengen makan apa prompt, categories, and trending places",
+        caption: "Home — trending places and hidden gems",
+        ground: "ink",
+        ratio: "9/19",
+      },
+      {
+        src: "/images/projects/meatmap/screen-detail.webp",
+        alt: "MeatMap place detail screen for Sate Maranggi Haji Yetty with rating, price range, and reasons to visit",
+        caption: "Detail — honest photos and real reasons to come",
+        ground: "ink",
+        ratio: "9/19",
+      },
+    ],
     caseStudy: {
       overview:
-        "MeatMap is a food discovery concept built around a simple question: where can I find the right cut, nearby? The work explores how location, product information, and trust signals can come together in one calm mobile experience.",
+        "MeatMap is a culinary discovery app that puts the map first. It answers one question — where should we eat, right now? — with what is busy, what is still hidden, and what is worth the trip. The work spans brand direction, the product UI in two flows, the pre-launch content, and the design of 26 components.",
       background:
-        "Buying specialty meat often means scattered recommendations, unclear availability, and phone calls to shops that may not have what you need. The concept was shaped around making local sourcing feel more transparent and less time-consuming.",
+        "Food discovery in Indonesia lives in screenshots and group chats. Recommendations arrive as a pin with no context: no price range, no sense of whether it is busy, no reason to go. MeatMap replaces the screenshot with a map that shows the same information the person sharing it would have told you.",
       problem:
-        "People who care about quality and provenance have no reliable way to compare nearby suppliers, understand what is available, or plan a purchase without visiting in person.",
+        "People deciding where to eat need distance, price, and a reason — in that order. An app that starts with a feed makes them read before they can choose, and a place they cannot judge in one card is a place they do not go.",
       goals: [
-        "Make nearby suppliers easy to discover and compare.",
-        "Present cuts and availability with clear, scannable detail.",
-        "Create a browsing flow that works comfortably with one hand.",
-        "Build trust through honest store information and imagery.",
+        "Put the map in front of the feed so location is the first decision.",
+        "Show a card a person can judge without opening it: rating, price, distance, reason.",
+        "Make hidden gems a first-class surface, not a search result.",
+        "Keep the whole product to one accent so the food photography carries the colour.",
       ],
       process: [
         {
-          title: "Discovery",
+          title: "Brand & logo",
           description:
-            "Mapped the existing behaviors around buying specialty ingredients and identified the moments where uncertainty appears.",
+            "A pin for the place with a fork cut into it for the food, so the two read as one object rather than two symbols side by side. Coral wordmark, reverse lockup, app icon.",
         },
         {
-          title: "Information architecture",
+          title: "Product structure",
           description:
-            "Organized suppliers, cut categories, and store details into a shallow structure that keeps the map at the center.",
+            "17 screens across two flows — discovery (map, list, detail) and the pre-launch campaign surface — with the map reachable in one tap from anywhere.",
         },
         {
-          title: "Wireframes",
+          title: "Trust",
           description:
-            "Sketched the core browse-to-detail flow, testing how much information each screen could carry without feeling dense.",
+            "Honest photos, opening hours, price range, and short reasons to come, written in the same plain Bahasa Indonesia the audience actually uses.",
         },
         {
-          title: "Visual system",
+          title: "Design system",
           description:
-            "Built a restrained type and color system that lets product photography and location cues do most of the work.",
+            "26 components on an 8 pt grid, one family in five weights, four core colours, and a single coral accent used the way a good kitchen uses heat.",
         },
         {
-          title: "Prototype",
+          title: "Content",
           description:
-            "Connected the main flow into a clickable prototype to review pacing, tap targets, and the transition between map and detail views.",
+            "A playful pre-launch campaign with reels and feed content as Creative Director, building appetite before the app had listings.",
         },
       ],
-      wireframes: ["Map exploration", "Supplier detail", "Saved cuts"],
+      explorationTitle: "Brand & screens",
+      finalTitle: "Final UI",
       finalUiCaption:
-        "Map-led discovery paired with supplier profiles, cut categories, and a lightweight saved list.",
+        "Coral never sets body copy and never fills a screen; photos supply the rest of the colour. Home, explore, and detail share one component set.",
       outcome:
-        "The final concept delivers a clear, map-led browsing experience with supplier profiles, cut categories, and a saved-list flow. It remains a design exploration rather than a shipped product.",
+        "The mark reads at 16 px in the map bar and at 120 px on a poster, and the fork is never redrawn by hand. The product ships as 17 screens, 26 components, and two flows — with the map, not the feed, as the front door.",
     },
   },
   {
-    slug: "garkantra",
-    title: "Garkantra",
-    category: "Web Design & UI/UX",
+    slug: "tuki",
+    title: "Tuki Admin",
+    category: "Dashboard UI & Design System",
+    year: "2025",
+    tagline: "One dashboard, every store.",
     description:
-      "A responsive web experience built around editorial hierarchy — clear navigation, calm pacing, and a layout that stays readable at every width.",
-    tags: ["Web Design", "UI/UX", "Responsive", "Frontend"],
-    image: "/images/projects/garkantra.webp",
+      "A Bootstrap admin template for e-commerce: sales statistics, products, orders, and customers. Sold as a reusable template, so every screen stays modular — light and dark alike.",
+    tags: ["Dashboard UI", "Design System", "Bootstrap", "Light & Dark"],
+    image: "/images/projects/tuki.webp",
     imageWidth: 1920,
     imageHeight: 1080,
+    finalImage: "/images/projects/tuki/final.webp",
+    finalImageWidth: 1400,
+    finalImageHeight: 1186,
     imageAlt:
-      "Garkantra web concept artwork showing an editorial landing page with a large serif headline and project cards",
-    role: "UI/UX Design, Frontend Development",
-    timeline: "Web design exploration",
+      "Tuki Admin cover: the Tuki lockup with the title, and the same dashboard rendered in light and dark themes",
+    role: "UI/UX, design system, handoff",
+    timeline: "2025 — IAM Studio",
+    accent: "#6558E8",
+    metrics: [
+      { value: "11", label: "Screens" },
+      { value: "16", label: "Components" },
+      { value: "2", label: "Themes" },
+    ],
+    type: {
+      family: "Plus Jakarta Sans · Inter · JetBrains Mono",
+      scale: "800 display · 400 UI text · 500 data",
+      note: "Plus Jakarta Sans for display and metrics, Inter for everything read, JetBrains Mono for order ids, SKUs, and money. The mono never sets a sentence.",
+    },
+    palette: [
+      { name: "Primary", hex: "#6558E8", role: "Selection, links, key numbers" },
+      { name: "Primary deep", hex: "#4037B8", role: "Pressed states, cover, charts" },
+      { name: "Primary soft", hex: "#F0EEFF", role: "Rows, badges, quiet highlights" },
+      { name: "Ground", hex: "#F6F7FB", role: "App shell, cards, table wells" },
+    ],
+    galleryCols: 2,
+    gallery: [
+      {
+        src: "/images/projects/tuki/lockup-reverse.png",
+        alt: "Tuki Admin reverse lockup with the violet mark and the white Tuki wordmark",
+        caption: "Lockup — two shapes drawing one T",
+        ground: "ink",
+        ratio: "16/6",
+        span: "wide",
+      },
+      {
+        src: "/images/projects/tuki/dashboard-light.webp",
+        alt: "Tuki Admin dashboard in the light theme, showing total sales, orders, customers, products, revenue overview, and sales by category",
+        caption: "Light theme — one component set",
+        ground: "paper",
+        ratio: "1/1",
+      },
+      {
+        src: "/images/projects/tuki/dashboard-dark.webp",
+        alt: "Tuki Admin dashboard in the dark theme with the same layout and violet accent",
+        caption: "Dark theme — ground and ink swap, never the hue",
+        ground: "ink",
+        ratio: "1/1",
+      },
+      {
+        src: "/images/projects/tuki/app-icon.png",
+        alt: "Tuki Admin app icon with the white two-shape mark on the violet brand ground",
+        caption: "App icon — the mark alone",
+        tint: "#6558E8",
+        inset: true,
+        ratio: "16/6",
+        span: "wide",
+      },
+    ],
     caseStudy: {
       overview:
-        "Garkantra is a web design exploration about structure. The site pairs a strong editorial grid with a restrained interface, so hierarchy does the work instead of decoration. Every section is built to be scanned quickly and read comfortably.",
+        "Tuki Admin is a Bootstrap admin template for e-commerce, covering sales statistics, products, orders, and customers. It is sold as a reusable template, so the real deliverable is a system: 11 screens, 16 components, and a light and dark theme that never changes the hue.",
       background:
-        "Content-led sites often become dense: navigation, calls to action, and long copy compete for the same attention. This exploration started from the opposite direction — decide what the page is for, then remove everything that does not support it.",
+        "Admin templates are bought, not commissioned, so every screen has to hold up in a marketplace preview and in a developer's hands. That changes the brief: modularity matters more than a signature look, and the dark theme has to be a swap of ground and ink rather than a second design.",
       problem:
-        "Visitors need to understand the offering within seconds and move into detail without hunting. The layout has to carry a lot of information while staying fast, legible, and calm on screens from 320 px up.",
+        "A store owner needs to see performance at a glance without learning the tool. A developer buying the template needs components that can be dropped into any module without re-styling them, in both themes.",
       goals: [
-        "Establish a clear reading order from the first screen.",
-        "Keep navigation visible without crowding the content.",
-        "Build a responsive grid that adapts without breaking rhythm.",
-        "Ship a lightweight frontend with accessible interactions.",
+        "Give every module a place in a single, shallow sitemap.",
+        "Build stat cards, charts, tables, and a sidebar from shared components.",
+        "Ship light and dark as one design, not two.",
+        "Hand off through Bootstrap so the buyer can extend it without the source file.",
       ],
       process: [
         {
-          title: "Discovery",
+          title: "Architecture",
           description:
-            "Defined the single job of each section before deciding what it should contain, so the page could stay short without losing information.",
+            "A sitemap for every module — overview, catalogue, sales, workspace — so the sidebar never becomes a list of surprises.",
         },
         {
-          title: "Information architecture",
+          title: "Components",
           description:
-            "Grouped content into a flat structure with a persistent nav, keeping the path from landing page to detail to a single step.",
+            "Stat cards, charts, tables, badges, and the sidebar itself, drawn once and reused across all 11 screens.",
         },
         {
-          title: "Wireframes",
+          title: "Design system",
           description:
-            "Tested the grid at mobile, tablet, and wide desktop widths, focusing on where the reading order should change.",
+            "Palette, type roles, spacing, radii, and tokens on a 4 pt grid. Three type roles: display, UI text, and data.",
         },
         {
-          title: "Visual system",
+          title: "Light & dark",
           description:
-            "Paired a serif display face with a quiet sans-serif, using one warm accent and generous space instead of borders and shadows.",
+            "The dark theme swaps ground and ink and keeps violet as the only accent, so charts and tables stay legible in both.",
         },
         {
-          title: "Frontend build",
+          title: "Handoff",
           description:
-            "Implemented the layout with React and Tailwind CSS, checking typography, focus states, and motion across breakpoints.",
+            "Paired with developers through Bootstrap, with tokens and component names carrying straight into the build.",
         },
       ],
-      wireframes: ["Landing structure", "Content detail", "Navigation states"],
+      explorationTitle: "Mark & screens",
+      finalTitle: "Final UI",
       finalUiCaption:
-        "An editorial landing page with a fixed reading rhythm, a compact nav, and reusable content cards.",
+        "The best admin screen is the one you stop noticing: violet marks selection and numbers, the ground stays cool grey, and tables keep the attention.",
       outcome:
-        "The result is a responsive site concept that keeps a clear reading order from the first screen to the last, and a structure that can absorb new content without a redesign.",
+        "The template ships as 11 screens, 16 components, and two themes from one component set. The mark holds at 16 px in the sidebar and at 96 px on a marketplace listing, with clear space equal to its height.",
     },
   },
   {
-    slug: "deskregist",
-    title: "Desk Regist",
-    category: "Mobile App",
+    slug: "drplawfirm",
+    title: "DRP Law Firm",
+    category: "Website & Brand System",
+    year: "2026",
+    tagline: "Clear counsel, composed.",
     description:
-      "A registration and front-desk app concept that keeps check-in, queues, and guest details in one short flow.",
-    tags: ["Mobile App", "Product Design", "UI Design", "Prototype"],
-    image: "/images/projects/deskregist.webp",
+      "A website direction and brand system for a boutique law firm: a deep forest palette, editorial restraint, and a plain-language path from first enquiry to consultation.",
+    tags: ["Brand Identity", "Website UI", "Design System", "Responsive"],
+    image: "/images/projects/drplawfirm.webp",
     imageWidth: 1920,
     imageHeight: 1080,
+    finalImage: "/images/projects/drplawfirm/final.webp",
+    finalImageWidth: 1400,
+    finalImageHeight: 1186,
     imageAlt:
-      "Desk Regist concept artwork showing a check-in list and a guest detail form on two phone screens",
-    role: "Product Design, UI/UX",
-    timeline: "App concept",
-    caseStudy: {
-      overview:
-        "Desk Regist is a mobile concept for front-desk teams handling event check-in. It turns registration into a short sequence of taps, while keeping the queue visible for whoever is standing at the desk.",
-      background:
-        "Paper lists and spreadsheets slow a busy desk down. Staff leave the line to find a laptop, search a name, and write a note. Moving the flow to a phone keeps the desk where the queue is.",
-      problem:
-        "Staff need to find a guest, confirm details, and move to the next person quickly. Every extra field or screen adds delay for everyone behind them.",
-      goals: [
-        "Make check-in possible in a few taps.",
-        "Keep the live queue visible at all times.",
-        "Handle walk-ins without leaving the flow.",
-        "Stay legible under time pressure.",
-      ],
-      process: [
-        {
-          title: "Flow mapping",
-          description:
-            "Observed the sequence at a busy desk and listed every point where staff had to switch tools or ask the guest to repeat information.",
-        },
-        {
-          title: "Structure",
-          description:
-            "Reduced registration to three states — search, confirm, done — and moved optional fields out of the critical path.",
-        },
-        {
-          title: "Wireframes",
-          description:
-            "Sketched the list and detail views with one hand in mind, keeping primary actions within thumb reach.",
-        },
-        {
-          title: "Visual system",
-          description:
-            "Used a quiet green accent for confirmed states, strong type for names, and a single dark button for the primary action.",
-        },
-        {
-          title: "Prototype",
-          description:
-            "Connected the flow into a clickable prototype to check pacing, tap targets, and how much of the queue stays visible during a check-in.",
-        },
-      ],
-      wireframes: ["Check-in list", "Guest detail", "Queue status"],
-      finalUiCaption:
-        "A focused check-in list, a compact guest form, and a live queue summary on one screen.",
-      outcome:
-        "The concept gives front-desk staff a single flow from search to confirmation, with the state of the queue always in view.",
+      "DRP Law Firm cover: the gold crest lockup with the title, and the desktop landing page in deep forest green",
+    role: "Identity, design system, website UI, content model",
+    timeline: "2026",
+    accent: "#0E3934",
+    metrics: [
+      { value: "3", label: "Breakpoints" },
+      { value: "11", label: "Components" },
+      { value: "8", label: "Colour tokens" },
+    ],
+    type: {
+      family: "Manrope · Inter · Newsreader",
+      scale: "600 display · 400 body · Newsreader emphasis",
+      note: "Manrope carries structure, Inter carries reading, Newsreader carries emphasis. The mono face is reserved for labels and numbers, never for sentences.",
     },
-  },
-  {
-    slug: "miniseri",
-    title: "Miniseri",
-    category: "Mobile App",
-    description:
-      "A mobile app concept for short-form series — browsing episodes, saving favourites, and resuming playback without friction.",
-    tags: ["Mobile App", "UI/UX", "Content", "Prototype"],
-    image: "/images/projects/miniseri.webp",
-    imageWidth: 1920,
-    imageHeight: 1080,
-    imageAlt:
-      "Miniseri concept artwork showing a series library and a video player on two phone screens",
-    role: "UI/UX Design, Prototype",
-    timeline: "App concept",
+    palette: [
+      { name: "Forest", hex: "#0E3934", role: "Hero, headers, primary surfaces" },
+      { name: "Warm white", hex: "#F8F8F4", role: "Page ground, quiet space" },
+      { name: "Gold", hex: "#B68E41", role: "Crest, hairlines, focus" },
+      { name: "Sage", hex: "#648B85", role: "Secondary text, dividers" },
+    ],
+    galleryCols: 2,
+    gallery: [
+      {
+        src: "/images/projects/drplawfirm/hero-desktop.webp",
+        alt: "DRP Law Firm desktop landing page in deep forest green with the Lady Justice photograph and the hero copy",
+        caption: "Desktop 1440 — hero and landing page",
+        ground: "ink",
+        ratio: "16/10",
+        span: "wide",
+      },
+      {
+        src: "/images/projects/drplawfirm/crest.png",
+        alt: "DRP Law Firm crest: a gold classical pillar holding the letters D, R, and P",
+        caption: "Crest — a pillar, three letters",
+        ground: "ink",
+        ratio: "4/3",
+      },
+      {
+        src: "/images/projects/drplawfirm/lockup-forest.png",
+        alt: "DRP Law Firm horizontal lockup with the crest and the DRP LAW FIRM wordmark",
+        caption: "Lockup — crest and wordmark",
+        ground: "ink",
+        ratio: "4/3",
+      },
+      {
+        src: "/images/projects/drplawfirm/full-scroll.webp",
+        alt: "The full DRP Law Firm landing page laid out in three columns, from the hero and practice areas to the enquiry form and footer",
+        caption: "Full page — the 8,990 px scroll in three columns",
+        ground: "paper",
+        ratio: "3/2",
+        span: "wide",
+      },
+    ],
     caseStudy: {
       overview:
-        "Miniseri is a mobile app concept for short-form series. It is built around one habit: opening the app, finding the next episode, and pressing play without deciding anything else.",
+        "DRP Law Firm is a website direction and brand system for a boutique practice. A deep forest palette, editorial restraint, and a plain-language path from first enquiry to consultation — supported by a crest, 8 colour tokens, 11 components, and layouts for three breakpoints.",
       background:
-        "Short series live between platforms. Episodes are scattered across links and saved posts, and progress is rarely remembered. The concept collects a series into one quiet library.",
+        "Legal branding swings between old-fashioned crests and generic corporate blue. A boutique firm needs the opposite of both: something that looks built rather than drawn, credible on a letterhead, and warm enough for a first consultation.",
       problem:
-        "Viewers need to find where they stopped and get back into an episode quickly. Browsing should not feel like managing a catalogue.",
+        "A prospective client has to decide, in one scroll, whether this firm is serious and whether they can talk to it. The site has to carry authority and plain language at the same time, in English and Bahasa Indonesia.",
       goals: [
-        "Make resuming an episode a single tap.",
-        "Keep series and episodes easy to scan.",
-        "Show progress without cluttering the screen.",
-        "Design a player that stays out of the way.",
+        "Build credibility without looking severe.",
+        "Keep a single accent — gold — for the crest and hairlines only.",
+        "Design desktop, tablet, and mobile from one token set.",
+        "Leave firm facts as editable placeholders, not hard-coded copy.",
       ],
       process: [
+        {
+          title: "Identity",
+          description:
+            "A classical pillar holding D, R, and P inside the capital and the shaft, so the mark reads as one object rather than a monogram beside a symbol.",
+        },
+        {
+          title: "Design system",
+          description:
+            "Eight colour tokens, one type scale, and 11 components. Gold is an accent and never a surface; ink and border live in the web tokens only.",
+        },
+        {
+          title: "Website UI",
+          description:
+            "Desktop, tablet, and mobile layouts for the full landing page — hero, about the firm, practice areas, approach, and insights.",
+        },
         {
           title: "Content model",
           description:
-            "Defined the smallest useful set of objects — series, episode, and progress — so the interface would not need extra layers.",
+            "Editable placeholders for firm facts, practice areas, and insights, so the firm can update the site without a redesign.",
         },
         {
-          title: "Browse structure",
+          title: "Bilingual",
           description:
-            "Put continue-watching first, then a compact series grid, and kept search out of the main screen.",
-        },
-        {
-          title: "Wireframes",
-          description:
-            "Sketched the library, episode list, and player as one continuous path, checking how much context each screen needs.",
-        },
-        {
-          title: "Visual language",
-          description:
-            "Used muted poster blocks, a single cool accent, and restrained type so the artwork carries the identity.",
-        },
-        {
-          title: "Prototype",
-          description:
-            "Connected the browse-to-play flow to review transitions, progress states, and how the player behaves on a small screen.",
+            "The same structure carries English and Bahasa Indonesia, with the emphasis face reserved for the sentence that has to land.",
         },
       ],
-      wireframes: ["Series browse", "Episode list", "Player"],
+      explorationTitle: "Crest & system",
+      finalTitle: "Final UI",
       finalUiCaption:
-        "A browse view, an episode list, and a player that keeps progress visible.",
+        "Forest, gold, clear voice: four core colours and three typefaces, and nothing else needs to enter the room.",
       outcome:
-        "The result is a calm viewing flow: pick a series, see the next episode, and continue where you left off.",
-    },
-  },
-  {
-    slug: "garasiseken",
-    title: "GarasiSeken",
-    category: "Logo & Brand Identity",
-    year: "2024",
-    description:
-      "A compact logo and identity system for an independent automotive workshop — built to read clearly on a sign, a sticker, and a phone screen.",
-    tags: ["Logo Design", "Brand Identity", "Wordmark"],
-    image: "/images/projects/garasiseken.svg",
-    imageWidth: 1200,
-    imageHeight: 675,
-    imageAlt:
-      "GarasiSeken logo artwork with a GS monogram, wordmark, amber sticker, and workshop card",
-    role: "Logo Design, Art Direction",
-    timeline: "Identity mark",
-    kind: "logo",
-    caseStudy: {
-      explorationTitle: "Exploration",
-      finalTitle: "Final Mark",
-      overview:
-        "GarasiSeken needed a mark that could work as a workshop sign, a sticker on a toolbox, and an avatar on a phone. The identity is built from a single monogram and a wide wordmark, with one warm accent.",
-      background:
-        "Small workshops often inherit a logo from a sign painter or a template. It works at one size and falls apart everywhere else. The brief was to build a mark that stays legible from a distance and on a screen.",
-      problem:
-        "The mark has to read at 16 px as an avatar and at two metres as a sign, while still feeling hands-on rather than corporate.",
-      goals: [
-        "Create a monogram that works at very small sizes.",
-        "Pair it with a wordmark that can stand alone.",
-        "Keep the system reproducible on simple materials.",
-        "Avoid generic automotive clichés.",
-      ],
-      process: [
-        {
-          title: "Brief",
-          description:
-            "Listed the places the mark would actually appear — sign, sticker, invoice, and phone — and designed for the smallest first.",
-        },
-        {
-          title: "Mark studies",
-          description:
-            "Explored monograms built from the workshop initials, testing stroke weight and counter shapes at icon size.",
-        },
-        {
-          title: "Wordmark",
-          description:
-            "Set the name in a wide, confident sans-serif with generous tracking so it could hold a long sign on its own.",
-        },
-        {
-          title: "Applications",
-          description:
-            "Applied the system to a sticker, a card, and a reversed version for dark surfaces.",
-        },
-        {
-          title: "Refinement",
-          description:
-            "Tightened spacing between the monogram and wordmark, and fixed the accent to a single amber.",
-        },
-      ],
-      wireframes: ["Monogram", "Wordmark", "Applications"],
-      finalUiCaption:
-        "A GS monogram, a wide wordmark, and a small set of applications built on one amber accent.",
-      outcome:
-        "The result is a compact identity that holds together across signage, stickers, and digital avatars without needing a separate version for each.",
+        "The identity holds from letterhead to mobile header: a crest that reads as a pillar first, a monogram second, and 3 breakpoints, 11 components, and 8 colour tokens behind a site the firm can maintain.",
     },
   },
   {
     slug: "genproject",
-    title: "Genproject",
+    title: "Gen Project",
     category: "Logo & Brand Identity",
+    tagline: "One G, drawn twice.",
     description:
-      "A geometric logo system for a project studio — one modular mark that scales from an app icon to large-format print.",
-    tags: ["Logo Design", "Brand System", "Monogram"],
-    image: "/images/projects/genproject.svg",
-    imageWidth: 1200,
-    imageHeight: 675,
+      "A geometric identity for a design and handover studio: one monogram built from an outer blue arc and an inner orange stroke, so the mark reads as a letter before it reads as two colours.",
+    tags: ["Logo Design", "Brand Identity", "Monogram", "Guideline"],
+    image: "/images/projects/genproject.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    finalImage: "/images/projects/genproject/final.webp",
+    finalImageWidth: 1400,
+    finalImageHeight: 1186,
     imageAlt:
-      "Genproject logo artwork with a square G monogram, wordmark, palette chips, and a reversed panel",
-    role: "Logo Design, Visual Identity",
-    timeline: "Mark & system",
+      "Gen Project cover: the blue and orange G monogram with the GEN PROJECT lockup, plus monogram applications on blueprint blue, paper, and white",
+    role: "Logo, visual identity, guideline",
+    timeline: "Identity system",
     kind: "logo",
+    accent: "#0747B5",
+    metrics: [
+      { value: "1", label: "Mark" },
+      { value: "2", label: "Strokes" },
+      { value: "4", label: "Grounds" },
+    ],
+    type: {
+      family: "Inter Tight",
+      scale: "600 display · 400 body",
+      note: "The wordmark is drawn rather than re-set, so the lockup keeps its proportions at any size.",
+    },
+    palette: [
+      { name: "Blueprint blue", hex: "#0747B5", role: "Structure, headers, key surfaces" },
+      { name: "Signal orange", hex: "#F4771B", role: "Handover, marks, one call to action" },
+      { name: "Soft blue", hex: "#E8EEF8", role: "Panels, rows, quiet structure" },
+      { name: "Paper", hex: "#F4F6F9", role: "Drawings, documents, empty space" },
+    ],
+    galleryCols: 2,
+    gallery: [
+      {
+        src: "/images/projects/genproject/lockup.png",
+        alt: "Gen Project lockup with the blue and orange G monogram beside the GEN PROJECT wordmark",
+        caption: "Lockup — mark and drawn wordmark",
+        ground: "paper",
+        ratio: "16/9",
+      },
+      {
+        src: "/images/projects/genproject/monogram.png",
+        alt: "Gen Project monogram: an outer blueprint-blue arc with an inner signal-orange stroke",
+        caption: "Monogram — one G, two strokes",
+        ground: "paper",
+        ratio: "16/9",
+      },
+    ],
     caseStudy: {
       explorationTitle: "Exploration",
       finalTitle: "Final Mark",
       overview:
-        "Genproject is a mark built from a single square stroke. The opening in the form creates a G, and one filled block gives the identity its only point of colour.",
+        "Gen Project is an identity for a design and handover studio, built from a single monogram. An outer blue arc and an inner orange stroke share one counter, so the mark reads as a letter before it reads as two colours.",
       background:
-        "A project studio needs a mark that can sit next to many different project names without competing. The identity had to be structural rather than decorative, so it could extend into a simple system.",
+        "A studio that hands projects over needs a mark that survives being next to many different client identities. It had to be structural rather than decorative, and it had to say something about the work: something is built, then someone else runs it.",
       problem:
-        "The logo has to survive being reduced to a favicon and enlarged to a wall graphic, while staying recognisable without the wordmark.",
+        "The mark has to hold at 16 px as an avatar and at 96 px on a project sign, and it has to mean the same thing in one colour when print asks for it.",
       goals: [
-        "Build a mark from one repeatable geometric rule.",
-        "Keep the form legible as a 16 px icon.",
-        "Give the system one strong accent colour.",
-        "Allow the mark to work in a single colour.",
+        "Build the mark from one repeatable geometric rule.",
+        "Keep both strokes legible at avatar size.",
+        "Give each colour a job instead of decorating with it.",
+        "Ship a guideline the studio can hand to any new project.",
       ],
       process: [
         {
@@ -365,93 +720,139 @@ export const projects = [
         {
           title: "Form studies",
           description:
-            "Sketched monograms on a square grid, testing where an opening could read as a G without extra detail.",
+            "The blue arc opens at the top right and the orange stroke closes it from inside; the gap between them is the letter, not a seam.",
         },
         {
-          title: "Grid and proportions",
+          title: "A key that turns",
           description:
-            "Aligned the stroke, opening, and filled block to one module so the mark could be redrawn at any size.",
+            "The orange dot and bar sit in the opening like a key in a lock. Every project ends the same way: someone else can turn it.",
         },
         {
           title: "Colour",
           description:
-            "Kept the mark in ink for most applications and reserved a warm signal colour for the filled block.",
+            "Blue carries structure and the long part of the work. Orange appears only at the point of delivery, so it never becomes decoration.",
         },
         {
-          title: "Applications",
+          title: "Guideline",
           description:
-            "Built a reversed version, a wordmark lockup, and a palette sheet that shows how the system is applied.",
+            "Clear space, minimum sizes, four grounds, and the colour and type sheets — enough for any new project to apply the mark without asking.",
         },
       ],
-      wireframes: ["Monogram", "Wordmark", "Applications"],
+      wireframes: ["Monogram", "Lockup", "Applications"],
       finalUiCaption:
-        "A square G monogram, a wide wordmark, and a four-colour palette that keeps the system consistent.",
+        "An outer blue arc, an inner orange stroke, and a drawn wordmark. Blue builds the structure, orange marks the handover.",
       outcome:
-        "The result is a modular identity that scales cleanly from an app icon to large-format print, with one rule and one accent doing the work.",
+        "The monogram holds at 16 px as an avatar and at 96 px on a site sign. The key is never redrawn, rotated, or split from the arc, and the guideline ships with the mark.",
     },
   },
   {
-    slug: "drplawfirm",
-    title: "DRP Law Firm",
+    slug: "soara",
+    title: "Soara",
     category: "Logo & Brand Identity",
+    tagline: "Two slashes, one voice.",
     description:
-      "A restrained identity for a law firm — a serif wordmark and monogram that balance authority with approachability.",
-    tags: ["Logo Design", "Brand Identity", "Typography"],
-    image: "/images/projects/drplawfirm.svg",
-    imageWidth: 1200,
-    imageHeight: 675,
+      "An identity for a product writing studio: two parallel strokes on the same angle, read as a comment mark in code — and as a voice that explains digital products in language people can use.",
+    tags: ["Logo Design", "Brand Identity", "Verbal Identity", "Content"],
+    image: "/images/projects/soara.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    finalImage: "/images/projects/soara/final.webp",
+    finalImageWidth: 1400,
+    finalImageHeight: 1186,
     imageAlt:
-      "DRP Law Firm logo artwork with a serif DRP monogram, gold rules, and light and dark applications",
-    role: "Logo Design, Typography",
-    timeline: "Identity mark",
+      "Soara cover: the two-slash mark with the lowercase soara wordmark, plus applications on ink, paper, and signal green",
+    role: "Logo, verbal identity, content direction",
+    timeline: "Identity system",
     kind: "logo",
+    accent: "#01FE79",
+    metrics: [
+      { value: "2", label: "Slashes" },
+      { value: "1", label: "Voice" },
+      { value: "4", label: "Grounds" },
+    ],
+    type: {
+      family: "DM Sans · JetBrains Mono",
+      scale: "700 display · 600 title · 400 body · mono labels",
+      note: "DM Sans carries display and reading; JetBrains Mono is kept for code, versions, handles, and build labels.",
+    },
+    palette: [
+      { name: "Ink", hex: "#0B0D0C", role: "Stage, headers, dark ground" },
+      { name: "Signal green", hex: "#01FE79", role: "Mark, highlights, one action" },
+      { name: "Paper", hex: "#F5F7F4", role: "Long reading, docs, slides" },
+      { name: "Mist", hex: "#DDF4E4", role: "Panels, rows, quiet highlights" },
+    ],
+    galleryCols: 2,
+    gallery: [
+      {
+        src: "/images/projects/soara/lockup.png",
+        alt: "Soara lockup on paper with the two green slashes and the lowercase soara wordmark",
+        caption: "Lockup — two slashes and a drawn wordmark",
+        ground: "paper",
+        ratio: "16/9",
+      },
+      {
+        src: "/images/projects/soara/mark.png",
+        alt: "Soara mark: two signal-green parallelograms leaning the same way",
+        caption: "Mark — two strokes, one angle",
+        ground: "ink",
+        ratio: "16/9",
+      },
+      {
+        src: "/images/projects/soara/lockup-reverse.png",
+        alt: "Soara reverse lockup with the white wordmark and signal-green mark on ink",
+        caption: "Reverse — neon on ink",
+        ground: "ink",
+        ratio: "16/6",
+        span: "wide",
+      },
+    ],
     caseStudy: {
       explorationTitle: "Exploration",
       finalTitle: "Final Mark",
       overview:
-        "DRP Law Firm needed an identity that feels established without feeling distant. The mark centres on a serif DRP monogram, framed by thin gold rules and a quiet wordmark.",
+        "Soara is a product writing studio, and its identity starts where the work does: in the comment. Two parallel strokes on the same angle read as a code comment and as a voice that explains a product in plain language.",
       background:
-        "Legal branding tends to swing between old-fashioned crests and generic corporate blue. The brief asked for something calm and precise that would still look credible on a letterhead and a screen.",
+        "Documentation is usually written by the team, for the team. A studio that writes it for everyone needs a mark that signals explanation rather than authority — something closer to a note in the margin than a corporate stamp.",
       problem:
-        "The identity has to communicate authority at a glance while remaining warm enough for a first consultation.",
+        "The mark has to work as a favicon and on signage, read in one colour on paper, and never turn into a literal letter S while doing it.",
       goals: [
-        "Build credibility without looking severe.",
-        "Keep the wordmark readable at small sizes.",
-        "Use one accent colour with restraint.",
-        "Design applications for both print and screen.",
+        "Draw a mark that reads as punctuation, not a monogram.",
+        "One neon accent on a near-black stage, plus paper for long reading.",
+        "Keep the wordmark lowercase, tight, and drawn.",
+        "Set a voice rule the studio can apply to every document.",
       ],
       process: [
         {
           title: "Brief",
           description:
-            "Identified the surfaces that matter most — letterhead, signage, and a mobile header — and treated the smallest as the constraint.",
+            "Positioned the studio as the comment layer of a product: the part that explains what the build does and why.",
         },
         {
-          title: "Typographic direction",
+          title: "Form studies",
           description:
-            "Compared serif faces for the monogram, choosing a high-contrast form that stays clear when reduced.",
+            "Both parallelograms lean the same way, and the gap between them keeps the mark from turning into a literal letter S.",
         },
         {
-          title: "Monogram",
+          title: "The comment mark",
           description:
-            "Set the three initials as one unit and framed them with two fine rules to give the mark a stable edge.",
+            "In code, // opens a note. Soara starts where the product explains itself, in plain language rather than jargon.",
         },
         {
-          title: "Colour and rules",
+          title: "Colour",
           description:
-            "Paired deep navy with a muted gold, keeping both to thin elements so the identity stays quiet.",
+            "One signal green on ink. It marks and highlights; it never becomes a paragraph or a full page. On paper the accent deepens so it stays readable.",
         },
         {
-          title: "Applications",
+          title: "Guideline",
           description:
-            "Tested the lockup on a dark card, a light page, and a gold surface to confirm contrast in every version.",
+            "Clear space, minimum sizes, four grounds, colour and type sheets, and the verbal rules that make the mark mean something.",
         },
       ],
-      wireframes: ["Monogram", "Wordmark", "Applications"],
+      wireframes: ["Mark", "Lockup", "Applications"],
       finalUiCaption:
-        "A serif DRP lockup, a gold rule, and a small application set for print and screen.",
+        "Signal green on ink, paper for everything read at length. The wordmark is drawn lowercase and tight, never re-set.",
       outcome:
-        "The result is a restrained identity that reads as established without feeling distant, and that stays consistent from letterhead to mobile header.",
+        "The mark holds at 20 px as a favicon and at 96 px on signage. The slashes are never joined, rotated, or recoloured, and the studio ships one guideline for mark, colour, type, and voice.",
     },
   },
 ];

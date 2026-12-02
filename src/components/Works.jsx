@@ -15,7 +15,7 @@ import SectionHeading from "./SectionHeading";
 
 const EASE = [0.22, 1, 0.36, 1];
 const PREVIEW_WIDTH = 264;
-const PREVIEW_HEIGHT = 240;
+const PREVIEW_HEIGHT = 200;
 
 export default function Works() {
   const reduceMotion = useReducedMotion();
@@ -90,15 +90,11 @@ export default function Works() {
                 transition={{ duration: 0.22, ease: EASE }}
               >
                 <div className="border border-line bg-surface p-2 shadow-canvas">
-                  <div className="aspect-[16/9] overflow-hidden bg-[#ececec]">
+                  <div className="aspect-[16/9] overflow-hidden bg-[#0f0f10]">
                     <img
                       src={active.image}
                       alt=""
-                      className={`h-full w-full ${
-                        active.kind === "logo"
-                          ? "object-contain"
-                          : "object-cover"
-                      }`}
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <p className="mt-2 px-1 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
 import { profile } from "../data/profile";
 import Reveal from "./Reveal";
 import SocialLinks from "./SocialLinks";
@@ -58,6 +58,23 @@ export default function Contact() {
                     {profile.email}
                   </span>
                 </a>
+
+                {profile.whatsapp ? (
+                  <a
+                    href={profile.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group mt-4 flex items-center justify-between gap-4 border-b border-line pb-4"
+                  >
+                    <span className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+                      <MessageCircle size={13} strokeWidth={1.75} />
+                      WhatsApp
+                    </span>
+                    <span className="text-right text-sm text-ink transition-colors duration-300 group-hover:text-secondary">
+                      {profile.whatsapp}
+                    </span>
+                  </a>
+                ) : null}
 
                 <div className="mt-6">
                   <p className="eyebrow">Elsewhere</p>
