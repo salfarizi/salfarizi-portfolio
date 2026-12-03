@@ -167,9 +167,10 @@ Edit `src/data/projects.js`. Each entry supports:
   galleryCols: 2,            // optional - 2 or 3 columns, defaults to 3
   galleryMobileCols: 2,      // optional - 2 columns on phones for portrait screens
   galleryWide: true,         // optional - run section 06 at full article width
-  gallery: [{ src, alt, caption, ratio, ground, tint, span, inset, group, aspect, kind }],
+  gallery: [{ src, alt, caption, ratio, ground, tint, span, inset, bare, group, aspect, kind }],
                              // optional - real artwork for section 06; aspect sets a
-                             // custom crop ratio, kind: "brand" renders a native panel
+                             // custom crop ratio, kind: "brand" renders a native panel,
+                             // bare drops the card frame for a wide screen
   caseStudy: {
     overview, background, problem, goals: [],
     process: [{ title, description }],
@@ -190,8 +191,10 @@ count on the right — used to read a 23-screen app as chapters instead of a wal
 
 Items with a portrait screen ratio (`"9/19"`, `"9/16"`) skip the card frame: the
 image sits directly on the page with rounded corners and a soft shadow, so a
-long screen gallery stays airy. Everything else — marks, boards, dashboards —
-keeps the bordered tile, which gives the artwork a defined edge.
+long screen gallery stays airy. Any other item can do the same with `bare: true`
+— used for wide desktop screens and crops, where a card frame would only shrink
+the artwork. Marks, boards, and framed shots keep the bordered tile, which gives
+the artwork a defined edge.
 
 Section 06 shows the work itself only: screens, boards, and a single mark where
 the project is an identity. Lockup tiles that just repeat the wordmark already
