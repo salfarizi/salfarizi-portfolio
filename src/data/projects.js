@@ -34,6 +34,7 @@ export const projects = [
     finalImage: "/images/projects/garasiseken/final.webp",
     finalImageWidth: 1400,
     finalImageHeight: 1000,
+    finalBare: true,
     imageAlt:
       "GarasiSeken cover: the red grille-monogram lockup, the title and tagline, three phone screens for seller chat, home feed, and vehicle detail, and the 23-screens / 16-components metrics",
     role: "Brand & logo, browse, sell flow, design system",
@@ -304,8 +305,9 @@ export const projects = [
     imageWidth: 1920,
     imageHeight: 1080,
     finalImage: "/images/projects/meatmap/final.webp",
-    finalImageWidth: 1400,
-    finalImageHeight: 1186,
+    finalImageWidth: 1600,
+    finalImageHeight: 1120,
+    finalBare: true,
     imageAlt:
       "MeatMap cover: the pin-and-fork mark with the wordmark, the title and tagline, the 17-screens and 26-components metrics, and three app screens for explore map, home, and place detail",
     role: "Creative Director, brand & logo, product UI, content",
@@ -630,8 +632,9 @@ export const projects = [
     imageWidth: 1920,
     imageHeight: 1080,
     finalImage: "/images/projects/drplawfirm/final.webp",
-    finalImageWidth: 1400,
-    finalImageHeight: 1186,
+    finalImageWidth: 1600,
+    finalImageHeight: 760,
+    finalBare: true,
     imageAlt:
       "DRP Law Firm cover: the crest and wordmark, the title “Clear counsel.”, and the desktop and mobile landing pages in deep forest green",
     role: "Identity, design system, website UI, content model",
@@ -654,15 +657,61 @@ export const projects = [
       { name: "Sage", hex: "#648B85", role: "Secondary text, dividers" },
     ],
     galleryCols: 2,
+    galleryWide: true,
     gallery: [
       {
-        src: "/images/projects/drplawfirm/desktop-full.webp",
-        alt: "The full DRP Law Firm desktop landing page in three columns, from the forest hero and about the firm to practice areas, approach, people, insights, the enquiry form, and the footer",
+        src: "/images/projects/drplawfirm/desktop-01.webp",
+        alt: "DRP Law Firm desktop hero and about: the navigation, the headline “Legal guidance built around your best interests.”, the Lady Justice photograph, then the about section and its three principles",
         caption:
-          "Desktop 1440 — the landing page in three columns: hero, about, practice areas, approach, people, insights, FAQ, enquiry, and footer",
+          "Desktop 1440 — hero and about: the nav, the headline, the Lady Justice photograph, then the firm’s approach and three principles",
         group: "Desktop",
         ground: "paper",
-        ratio: "4/3",
+        bare: true,
+        aspect: 0.85,
+        span: "wide",
+      },
+      {
+        src: "/images/projects/drplawfirm/desktop-02.webp",
+        alt: "DRP Law Firm desktop practice areas and approach: three service cards for corporate, disputes, and property, then the four principles on forest",
+        caption:
+          "Practice areas and the approach — three service cards, then the four principles on forest",
+        group: "Desktop",
+        ground: "paper",
+        bare: true,
+        aspect: 0.897,
+        span: "wide",
+      },
+      {
+        src: "/images/projects/drplawfirm/desktop-03.webp",
+        alt: "DRP Law Firm desktop process and people: the four-step path from initial enquiry to next steps, then the three lawyers with their practice lines",
+        caption:
+          "Process and people — the four-step path, then the three lawyers with their practice lines",
+        group: "Desktop",
+        ground: "paper",
+        bare: true,
+        aspect: 0.855,
+        span: "wide",
+      },
+      {
+        src: "/images/projects/drplawfirm/desktop-04.webp",
+        alt: "DRP Law Firm desktop insights and FAQ: the lead article, three secondary reads, a pull quote, and four common questions",
+        caption:
+          "Insights and FAQ — the lead article, three secondary reads, a pull quote, and four questions",
+        group: "Desktop",
+        ground: "paper",
+        bare: true,
+        aspect: 0.764,
+        span: "wide",
+      },
+      {
+        src: "/images/projects/drplawfirm/desktop-05.webp",
+        alt: "DRP Law Firm desktop enquiry and footer: the call to action, the enquiry form with its field states, the contact details, and the forest footer",
+        caption:
+          "Enquiry and footer — the call to action, the form and its field states, contact details, and the forest footer",
+        group: "Desktop",
+        ground: "paper",
+        bare: true,
+        aspect: 0.681,
         span: "wide",
       },
       {
@@ -672,6 +721,7 @@ export const projects = [
           "Tablet 768 — the hero reflowed: the nav folds into a menu button, the photograph drops below the copy, and both actions stay full width",
         group: "Tablet",
         ground: "paper",
+        bare: true,
         ratio: "3/4",
         span: "wide",
       },
@@ -682,6 +732,7 @@ export const projects = [
           "Tablet 768 — the whole page: practice cards stack, the process keeps two columns, and the people row becomes a column",
         group: "Tablet",
         ground: "paper",
+        bare: true,
         ratio: "1/1",
         span: "wide",
       },
@@ -692,6 +743,7 @@ export const projects = [
           "Mobile 390 — the whole page in six columns, from the hero and practice areas to the process, people, insights, and the enquiry form",
         group: "Mobile",
         ground: "paper",
+        bare: true,
         ratio: "1/1",
         span: "wide",
       },
@@ -714,29 +766,29 @@ export const projects = [
         ratio: "9/19",
       },
       {
-        src: "/images/projects/drplawfirm/crest.png",
-        alt: "DRP Law Firm crest: a gold classical pillar holding the letters D, R, and P",
-        caption: "Crest — a pillar, three letters",
+        kind: "brand",
         group: "Brand & tokens",
-        ground: "ink",
-        ratio: "16/9",
-        span: "wide",
-        inset: true,
-      },
-      {
-        src: "/images/projects/drplawfirm/brand-board.webp",
-        alt: "DRP Law Firm brand application board: the palette, lockups, typography, pull-quote style, components, and field states",
         caption:
-          "Brand application — palette, lockups, type roles, pull quotes, components, and field states on one board",
-        group: "Brand & tokens",
-        ground: "paper",
-        ratio: "3/4",
-        span: "wide",
+          "The system in the browser — palette, type roles, and the component set, built from the same tokens as the site",
+        note: "Four core colours and three typefaces. Gold is an accent and never a surface; body copy stays in Inter, and the serif is reserved for the sentence that has to land.",
+        palette: [
+          { name: "DRP Forest", hex: "#0E3934" },
+          { name: "Deep forest", hex: "#092D29" },
+          { name: "Muted sage", hex: "#648B85" },
+          { name: "Soft sage", hex: "#E7EFEC" },
+          { name: "Warm gold", hex: "#B68E41" },
+          { name: "Warm white", hex: "#F8F8F4" },
+        ],
+        type: [
+          { family: "Manrope", role: "Display & headings" },
+          { family: "Inter", role: "Body & forms" },
+          { family: "Newsreader", role: "Pull quotes & emphasis" },
+        ],
       },
     ],
     caseStudy: {
       overview:
-        "DRP Law Firm is a website direction and brand system for a boutique practice. A deep forest palette, editorial restraint, and a plain-language path from first enquiry to consultation — supported by a crest, 8 colour tokens, 11 components, and layouts for three breakpoints.",
+        "DRP Law Firm is a website direction and brand system for a boutique practice. A deep forest palette, editorial restraint, and a plain-language path from first enquiry to consultation - supported by a crest, 8 colour tokens, 11 components, and layouts for three breakpoints.",
       background:
         "Legal branding swings between old-fashioned crests and generic corporate blue. A boutique firm needs the opposite of both: something that looks built rather than drawn, credible on a letterhead, and warm enough for a first consultation.",
       problem:
@@ -777,7 +829,7 @@ export const projects = [
       explorationTitle: "Screens & system",
       finalTitle: "Final UI",
       finalUiCaption:
-        "Forest, gold, clear voice: four core colours and three typefaces, and nothing else needs to enter the room.",
+        "One page, three breakpoints: the desktop splits copy and photograph, the tablet folds the nav into a menu and stacks the actions, and the phone carries the same hierarchy in a single column.",
       outcome:
         "The identity holds from letterhead to mobile header: a crest that reads as a pillar first, a monogram second, and 3 breakpoints, 11 components, and 8 colour tokens behind a site the firm can maintain.",
     },

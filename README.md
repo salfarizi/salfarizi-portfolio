@@ -155,18 +155,21 @@ Edit `src/data/projects.js`. Each entry supports:
   slug, title, category, description, tags, image, imageAlt,
   role, timeline, tagline,
   imageWidth, imageHeight,   // optional — intrinsic size, defaults to 1920×1080
-  finalImage, finalImageWidth, finalImageHeight,
-                             // optional — artwork for the "Final UI" section
+  finalImage, finalImageWidth, finalImageHeight, finalBare,
+                             // optional - artwork for the "Final UI" section;
+                             // finalBare shows it edge to edge without the card
   year,                      // optional — hidden in the UI when omitted
   kind: "logo",              // optional — keeps logo gallery tiles on paper
   accent,                    // optional — hex used for the card dot + highlights
   metrics: [{ value, label }],   // optional — hidden when omitted
   palette: [{ name, hex, role }],// optional — palette strip in the sidebar
   type: { family, scale, note }, // optional — typography sidebar block
-  galleryCols: 2,            // optional — 2 or 3 columns, defaults to 3
-  galleryMobileCols: 2,      // optional — 2 columns on phones for portrait screens
-  gallery: [{ src, alt, caption, ratio, ground, tint, span, inset, group }],
-                             // optional — real artwork for section 06
+  galleryCols: 2,            // optional - 2 or 3 columns, defaults to 3
+  galleryMobileCols: 2,      // optional - 2 columns on phones for portrait screens
+  galleryWide: true,         // optional - run section 06 at full article width
+  gallery: [{ src, alt, caption, ratio, ground, tint, span, inset, group, aspect, kind }],
+                             // optional - real artwork for section 06; aspect sets a
+                             // custom crop ratio, kind: "brand" renders a native panel
   caseStudy: {
     overview, background, problem, goals: [],
     process: [{ title, description }],

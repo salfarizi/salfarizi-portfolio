@@ -102,6 +102,165 @@ function isScreen(item) {
   return SCREEN_RATIOS.has(item.ratio ?? "");
 }
 
+const TYPE_STACKS = {
+  Manrope: { fontFamily: "Manrope, 'Segoe UI', sans-serif", fontWeight: 600 },
+  Inter: { fontFamily: "Inter, ui-sans-serif, sans-serif", fontWeight: 400 },
+  Newsreader: {
+    fontFamily: "Georgia, 'Times New Roman', serif",
+    fontStyle: "italic",
+  },
+};
+
+/** A brand system drawn in the page, not screenshotted from a board. */
+function BrandPanel({ item, span }) {
+  return (
+    <figure className={span}>
+      <div className="relative overflow-hidden rounded-[20px] bg-[#0E3934] px-6 py-8 text-[#F8F8F4] shadow-[0_18px_44px_-26px_rgba(23,23,23,0.55)] ring-1 ring-black/[0.06] sm:px-9 sm:py-10">
+        <img
+          src={item.crest ?? "/images/projects/drplawfirm/crest.png"}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-6 -top-8 w-52 opacity-[0.07] sm:w-64"
+        />
+
+        <div className="relative">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <img
+                src={item.crest ?? "/images/projects/drplawfirm/crest.png"}
+                alt="DRP Law Firm crest"
+                className="h-8 w-auto"
+              />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">
+                DRP Law Firm
+              </span>
+            </div>
+            <span className="text-[9px] uppercase tracking-[0.18em] text-[#B68E41]">
+              Brand &amp; tokens · 2026
+            </span>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.18em] text-[#B68E41]">
+                Identity
+              </p>
+              <p className="mt-2 text-2xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[1.9rem]">
+                Clear counsel.
+              </p>
+              <p
+                className="text-2xl leading-[1.15] text-[#B68E41] sm:text-[1.9rem]"
+                style={{
+                  fontFamily: "Georgia, 'Times New Roman', serif",
+                  fontStyle: "italic",
+                }}
+              >
+                Confident decisions.
+              </p>
+              <p className="mt-3 max-w-sm text-[12px] leading-relaxed text-[#F8F8F4]/65">
+                {item.note}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.18em] text-[#B68E41]">
+                Palette
+              </p>
+              <div className="mt-3 grid grid-cols-3 gap-x-2 gap-y-3">
+                {item.palette.map((colour) => (
+                  <div key={colour.hex}>
+                    <div
+                      className="h-10 rounded-[2px] border border-white/15"
+                      style={{ backgroundColor: colour.hex }}
+                    />
+                    <p className="mt-1.5 text-[9px] font-medium leading-tight">
+                      {colour.name}
+                    </p>
+                    <p className="text-[8px] uppercase tracking-[0.08em] text-[#F8F8F4]/50">
+                      {colour.hex}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-8 border-t border-white/10 pt-6 lg:grid-cols-2 lg:gap-10">
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.18em] text-[#B68E41]">
+                Typography
+              </p>
+              <div className="mt-3 space-y-3">
+                {item.type.map((face) => (
+                  <div
+                    key={face.family}
+                    className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-2.5"
+                  >
+                    <div>
+                      <p className="text-[13px] font-medium">{face.family}</p>
+                      <p className="text-[9px] uppercase tracking-[0.12em] text-[#F8F8F4]/45">
+                        {face.role}
+                      </p>
+                    </div>
+                    <span
+                      className="text-xl leading-none text-[#F8F8F4]/80"
+                      style={TYPE_STACKS[face.family]}
+                    >
+                      Aa
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.18em] text-[#B68E41]">
+                Components
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="rounded-[2px] bg-[#B68E41] px-3 py-1.5 text-[10px] font-medium text-[#0E3934]">
+                  Request a consultation →
+                </span>
+                <span className="rounded-[2px] border border-white/25 px-3 py-1.5 text-[10px]">
+                  Send enquiry →
+                </span>
+                <span className="text-[10px] underline underline-offset-4 text-[#F8F8F4]/80">
+                  Read more
+                </span>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {["Confirmed", "Editable placeholder", "Pending approval"].map(
+                  (label) => (
+                    <span
+                      key={label}
+                      className="rounded-full border border-white/20 px-2.5 py-1 text-[8px] uppercase tracking-[0.12em] text-[#F8F8F4]/70"
+                    >
+                      {label}
+                    </span>
+                  ),
+                )}
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <span className="rounded-[2px] border border-[#B68E41] bg-white px-2 py-1.5 text-[9px] text-[#0E3934]">
+                  Your full name
+                </span>
+                <span className="rounded-[2px] border border-[#648B85] bg-white px-2 py-1.5 text-[9px] text-[#0E3934]">
+                  Your full name
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {item.caption ? (
+        <figcaption className="mt-3 px-0.5 text-[10px] font-medium uppercase leading-relaxed tracking-[0.14em] text-muted">
+          {item.caption}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 function GalleryTile({ item, defaultGround, span }) {
   const wide = item.span === "wide";
   const ground = item.ground ?? defaultGround;
@@ -113,7 +272,11 @@ function GalleryTile({ item, defaultGround, span }) {
   const ratioClass = RATIO_CLASS[item.ratio ?? (wide ? "16/10" : "3/4")];
   const padding = wide ? "p-6" : "p-4";
 
-  if (isScreen(item)) {
+  if (item.kind === "brand") {
+    return <BrandPanel item={item} span={span} />;
+  }
+
+  if (isScreen(item) || item.bare) {
     return (
       <figure className={wide ? span : ""}>
         <div className="overflow-hidden rounded-[20px] bg-[#0f0f10] shadow-[0_18px_44px_-26px_rgba(23,23,23,0.55)] ring-1 ring-black/[0.06] transition-shadow duration-500 hover:shadow-[0_26px_60px_-28px_rgba(23,23,23,0.5)]">
@@ -139,8 +302,13 @@ function GalleryTile({ item, defaultGround, span }) {
       className={`border border-line bg-surface p-2 ${wide ? span : ""}`}
     >
       <div
-        className={`flex items-center justify-center overflow-hidden ${padding} ${ratioClass} ${groundClass}`}
-        style={item.tint ? { backgroundColor: item.tint } : undefined}
+        className={`flex items-center justify-center overflow-hidden ${padding} ${
+          item.aspect ? "" : ratioClass
+        } ${groundClass}`}
+        style={{
+          ...(item.aspect ? { aspectRatio: item.aspect } : {}),
+          ...(item.tint ? { backgroundColor: item.tint } : {}),
+        }}
       >
         <img
           src={item.src}
@@ -196,6 +364,55 @@ export default function ProjectDetail() {
   const nextProject = getNextProject(project.slug);
   const { caseStudy } = project;
   const accent = project.accent;
+
+  const galleryContent = project.gallery?.length ? (
+    <div className="space-y-10">
+      {groupGallery(project.gallery).map((group) => {
+        const screens = group.items.filter(isScreen).length;
+        return (
+          <div key={group.name ?? "all"}>
+            {group.name ? (
+              <p className="mb-4 flex items-baseline gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+                <span className="text-ink">{group.name}</span>
+                <span className="h-px flex-1 bg-line" />
+                <span>{String(group.items.length).padStart(2, "0")}</span>
+              </p>
+            ) : null}
+            <div
+              className={`grid ${screens ? "gap-x-4 gap-y-9" : "gap-3"} ${
+                project.galleryCols === 2
+                  ? "grid-cols-1 sm:grid-cols-2"
+                  : project.galleryMobileCols === 2
+                    ? "grid-cols-2 xl:grid-cols-3"
+                    : "grid-cols-1 sm:grid-cols-3"
+              }`}
+            >
+              {group.items.map((item) => (
+                <GalleryTile
+                  key={item.src ?? item.kind}
+                  item={item}
+                  defaultGround={project.kind === "logo" ? "paper" : "ink"}
+                  span={
+                    project.galleryCols === 2
+                      ? "sm:col-span-2"
+                      : project.galleryMobileCols === 2
+                        ? "col-span-2 xl:col-span-3"
+                        : "sm:col-span-3"
+                  }
+                />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  ) : (
+    <div className="grid gap-3 sm:grid-cols-3">
+      {caseStudy.wireframes.map((label) => (
+        <WireframeFrame key={label} label={label} />
+      ))}
+    </div>
+  );
 
   return (
     <div className="min-h-screen">
@@ -401,71 +618,25 @@ export default function ProjectDetail() {
                 </ol>
               </CaseBlock>
 
-              <CaseBlock
-                index="06"
-                title={caseStudy.explorationTitle ?? "Wireframes"}
-              >
-                {project.gallery?.length ? (
-                  <div className="space-y-10">
-                    {groupGallery(project.gallery).map((group) => {
-                      const screens = group.items.filter(isScreen).length;
-                      return (
-                        <div key={group.name ?? "all"}>
-                          {group.name ? (
-                            <p className="mb-4 flex items-baseline gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
-                              <span className="text-ink">{group.name}</span>
-                              <span className="h-px flex-1 bg-line" />
-                              <span>
-                                {String(group.items.length).padStart(2, "0")}
-                              </span>
-                            </p>
-                          ) : null}
-                          <div
-                            className={`grid ${
-                              screens
-                                ? "gap-x-4 gap-y-9"
-                                : "gap-3"
-                            } ${
-                              project.galleryCols === 2
-                                ? "grid-cols-1 sm:grid-cols-2"
-                                : project.galleryMobileCols === 2
-                                  ? "grid-cols-2 xl:grid-cols-3"
-                                  : "grid-cols-1 sm:grid-cols-3"
-                            }`}
-                          >
-                            {group.items.map((item) => (
-                              <GalleryTile
-                                key={item.src}
-                                item={item}
-                                defaultGround={
-                                  project.kind === "logo" ? "paper" : "ink"
-                                }
-                                span={
-                                  project.galleryCols === 2
-                                    ? "sm:col-span-2"
-                                    : project.galleryMobileCols === 2
-                                      ? "col-span-2 xl:col-span-3"
-                                      : "sm:col-span-3"
-                                }
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    {caseStudy.wireframes.map((label) => (
-                      <WireframeFrame key={label} label={label} />
-                    ))}
-                  </div>
-                )}
-              </CaseBlock>
+              {project.galleryWide ? (
+                <CaseBlockWide
+                  index="06"
+                  title={caseStudy.explorationTitle ?? "Wireframes"}
+                >
+                  {galleryContent}
+                </CaseBlockWide>
+              ) : (
+                <CaseBlock
+                  index="06"
+                  title={caseStudy.explorationTitle ?? "Wireframes"}
+                >
+                  {galleryContent}
+                </CaseBlock>
+              )}
 
               <CaseBlockWide index="07" title={caseStudy.finalTitle ?? "Final UI"}>
                 <figure>
-                  <div className="overflow-hidden rounded-[2px] border border-line bg-surface p-2">
+                  {project.finalBare ? (
                     <img
                       src={project.finalImage ?? project.image}
                       alt={`${project.title} ${
@@ -473,7 +644,7 @@ export default function ProjectDetail() {
                           ? "final logo artwork"
                           : "final interface artwork"
                       }`}
-                      className="h-auto w-full"
+                      className="h-auto w-full rounded-[20px]"
                       width={project.finalImageWidth ?? project.imageWidth ?? 1920}
                       height={
                         project.finalImageHeight ?? project.imageHeight ?? 1080
@@ -481,7 +652,27 @@ export default function ProjectDetail() {
                       loading="lazy"
                       decoding="async"
                     />
-                  </div>
+                  ) : (
+                    <div className="overflow-hidden rounded-[2px] border border-line bg-surface p-2">
+                      <img
+                        src={project.finalImage ?? project.image}
+                        alt={`${project.title} ${
+                          project.kind === "logo"
+                            ? "final logo artwork"
+                            : "final interface artwork"
+                        }`}
+                        className="h-auto w-full"
+                        width={
+                          project.finalImageWidth ?? project.imageWidth ?? 1920
+                        }
+                        height={
+                          project.finalImageHeight ?? project.imageHeight ?? 1080
+                        }
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
                   <figcaption className="mt-3 text-xs leading-relaxed text-muted">
                     {caseStudy.finalUiCaption}
                   </figcaption>
