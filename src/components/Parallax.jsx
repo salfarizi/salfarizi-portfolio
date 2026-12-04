@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 
 /**
  * Scroll-linked vertical drift. The content moves against the scroll direction
@@ -8,7 +13,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
  * `distance` is the travel in px from entering to leaving the viewport.
  * `scale` should be > 1 when the content is clipped, so the edges never show.
  *
- * The measured wrapper stays untransformed on purpose — measuring the moving
+ * The measured wrapper stays untransformed on purpose - measuring the moving
  * element itself would feed its own transform back into the scroll progress.
  */
 export default function Parallax({

@@ -7,7 +7,7 @@ export const experience = [
   {
     company: "Mandiri Utama Finance",
     position: "Administrative Staff (Contract)",
-    period: "Aug 2026 — Nov 2026",
+    period: "Aug 2026 - Nov 2026",
     field: "Admin",
     current: true,
     description:
@@ -16,7 +16,7 @@ export const experience = [
   {
     company: "Inovasi Alfatih Maulana",
     position: "UI/UX Designer",
-    period: "Jan 2025 — May 2026",
+    period: "Jan 2025 - May 2026",
     field: "Product",
     current: false,
     description:
@@ -25,7 +25,7 @@ export const experience = [
   {
     company: "MeatMap",
     position: "Creative Director (Part Time)",
-    period: "May 2025 — Sep 2025",
+    period: "May 2025 - Sep 2025",
     field: "Brand",
     current: false,
     description:
@@ -34,7 +34,7 @@ export const experience = [
   {
     company: "Inovasi Alfatih Maulana",
     position: "Social Media Designer",
-    period: "Sep 2024 — Jan 2025",
+    period: "Sep 2024 - Jan 2025",
     field: "Content",
     current: false,
     description:
@@ -43,7 +43,7 @@ export const experience = [
   {
     company: "Filosovis",
     position: "Photographer & Graphic Designer",
-    period: "Jul 2024 — Sep 2024",
+    period: "Jul 2024 - Sep 2024",
     field: "Visual",
     current: false,
     description:
@@ -52,7 +52,7 @@ export const experience = [
   {
     company: "MEWAH Project",
     position: "Video Editor & Videographer",
-    period: "Feb 2023 — Jun 2024",
+    period: "Feb 2023 - Jun 2024",
     field: "Video",
     current: false,
     description:

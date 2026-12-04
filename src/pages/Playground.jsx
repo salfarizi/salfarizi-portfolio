@@ -10,7 +10,10 @@ function GalleryItem({ item, index }) {
   const isVideo = item.type === "video" && item.video;
 
   return (
-    <Reveal className="mb-6 break-inside-avoid sm:mb-7" delay={(index % 3) * 0.06}>
+    <Reveal
+      className="mb-6 break-inside-avoid sm:mb-7"
+      delay={(index % 3) * 0.06}
+    >
       <figure className="group">
         <div
           className="relative overflow-hidden border border-line bg-[#ececec]"
@@ -66,8 +69,8 @@ function GalleryItem({ item, index }) {
 
 export default function Playground() {
   usePageMeta(
-    "Playground — Salman Alfarizi",
-    "Photography, motion, and visual experiments by Salman Alfarizi — studies in form, rhythm, and light outside client work.",
+    "Playground - Salman Alfarizi",
+    "Photography, motion, and visual experiments by Salman Alfarizi - studies in form, rhythm, and light outside client work.",
   );
 
   return (
@@ -89,7 +92,7 @@ export default function Playground() {
 
         <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-8">
-            <p className="eyebrow">Playground — Beyond interfaces</p>
+            <p className="eyebrow">Playground - Beyond interfaces</p>
             <h1 className="mt-4 text-[clamp(2.75rem,8.5vw,8.5rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
               Outside the frame.
             </h1>
@@ -98,7 +101,7 @@ export default function Playground() {
           <div className="lg:col-span-4">
             <p className="text-sm leading-relaxed text-secondary">
               Photography, motion, and visual studies made outside client work.
-              Small exercises in form, rhythm, and light — kept here so the
+              Small exercises in form, rhythm, and light - kept here so the
               thinking stays visible.
             </p>
             <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">

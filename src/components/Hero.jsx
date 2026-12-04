@@ -104,7 +104,7 @@ export default function Hero() {
             {...fadeUp(0.78)}
           >
             <div className="lg:col-span-4 lg:max-w-[260px] xl:max-w-[300px]">
-              <p className="eyebrow">01 — Introduction</p>
+              <p className="eyebrow">01 - Introduction</p>
               <h2 className="mt-3 text-[clamp(1.35rem,2vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.025em]">
                 UI/UX Designer &amp; Creative Designer
               </h2>

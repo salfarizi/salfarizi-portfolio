@@ -1,7 +1,7 @@
 /**
  * Generates WebP versions of project artwork under public/images/projects/.
  *
- * The PNG/JPEG files stay the source of truth — drop a new screenshot in and
+ * The PNG/JPEG files stay the source of truth - drop a new screenshot in and
  * run `npm run dev` or `npm run build`; the matching .webp is regenerated when
  * the source is newer. The generated files are gitignored.
  */

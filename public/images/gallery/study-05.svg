@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
   <rect width="1200" height="900" fill="#efeeea"/>
   <text x="44" y="58" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="4" fill="#171717">PLAYGROUND</text>
-  <text x="1156" y="58" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="3" fill="#8a8a86">STUDY 05 — TEXTURE</text>
+  <text x="1156" y="58" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="3" fill="#8a8a86">STUDY 05 - TEXTURE</text>
   <defs>
     <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
       <line x1="0" y1="0" x2="0" y2="14" stroke="#171717" stroke-width="1"/>

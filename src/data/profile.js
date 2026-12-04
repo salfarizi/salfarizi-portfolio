@@ -12,7 +12,7 @@ export const profile = {
   location: "Tasikmalaya, Indonesia · remote or on-site",
   experienceYears: "2+",
   description:
-    "UI/UX designer with 2+ years turning complex workflows into interfaces people can use without thinking. Product design, design systems, and visual identity — from the first wireframe to the screen that ships.",
+    "UI/UX designer with 2+ years turning complex workflows into interfaces people can use without thinking. Product design, design systems, and visual identity - from the first wireframe to the screen that ships.",
   about:
     "I'm Salman Alfarizi, a UI/UX and creative designer working across product design, design systems, and visual identity. I ask why before what, then build the structure and refine the details until the experience feels effortless.",
 
@@ -82,7 +82,7 @@ export const profile = {
   education: {
     degree: "Bachelor of Informatics Engineering",
     school: "Universitas Perjuangan Tasikmalaya",
-    period: "2019 — 2024",
+    period: "2019 - 2024",
     gpa: "3.83 / 4.00",
     note: "Focus on branding, digital media and visual communication. Head of Videography, Liga Film Mahasiswa, 2019–2023.",
   },

@@ -150,7 +150,7 @@ for (const project of projects) {
   const image = await createOgImage(project);
 
   const html = renderMeta(base, {
-    title: `${project.title} — ${SITE_NAME}`,
+    title: `${project.title} - ${SITE_NAME}`,
     description: `${project.title}: ${project.description}`,
     url,
     image,
@@ -174,7 +174,7 @@ for (const project of projects) {
       },
       isPartOf: {
         "@type": "WebSite",
-        name: `${SITE_NAME} — Portfolio`,
+        name: `${SITE_NAME} - Portfolio`,
         url: `${SITE_URL}/`,
       },
     },
@@ -186,20 +186,20 @@ for (const project of projects) {
 
 const playgroundUrl = `${SITE_URL}/playground`;
 const playgroundHtml = renderMeta(base, {
-  title: `Playground — ${SITE_NAME}`,
+  title: `Playground - ${SITE_NAME}`,
   description:
-    "Photography, motion, and visual experiments by Salman Alfarizi — studies in form, rhythm, and light outside client work.",
+    "Photography, motion, and visual experiments by Salman Alfarizi - studies in form, rhythm, and light outside client work.",
   url: playgroundUrl,
   jsonLd: {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `Playground — ${SITE_NAME}`,
+    name: `Playground - ${SITE_NAME}`,
     description:
       "Photography, motion, and visual experiments by Salman Alfarizi.",
     url: playgroundUrl,
     isPartOf: {
       "@type": "WebSite",
-      name: `${SITE_NAME} — Portfolio`,
+      name: `${SITE_NAME} - Portfolio`,
       url: `${SITE_URL}/`,
     },
   },
@@ -213,7 +213,7 @@ console.log("prerendered /playground");
  * preload that would compete with the real page's LCP image.
  */
 const notFoundHtml = renderMeta(base, {
-  title: `Page not found — ${SITE_NAME}`,
+  title: `Page not found - ${SITE_NAME}`,
   description:
     "The page you are looking for could not be found. Return to Salman Alfarizi's portfolio.",
   url: `${SITE_URL}/`,

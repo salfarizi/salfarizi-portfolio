@@ -6,7 +6,7 @@ export default function Availability({ className = "" }) {
     <a
       href="#contact"
       className={cn("group inline-flex items-center gap-2.5", className)}
-      aria-label="Available for new projects — get in touch"
+      aria-label="Available for new projects - get in touch"
     >
       <span className="status-dot" aria-hidden="true" />
       <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-ink/75 transition-colors duration-300 group-hover:text-ink">

@@ -25,7 +25,7 @@ export default function SocialLinks({
               "group inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-secondary transition-colors duration-300 hover:text-ink",
               linkClassName,
             )}
-            aria-label={`${social.label} — opens in a new tab`}
+            aria-label={`${social.label} - opens in a new tab`}
           >
             <SocialIcon
               name={social.icon}

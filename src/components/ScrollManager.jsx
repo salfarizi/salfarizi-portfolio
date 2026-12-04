@@ -8,7 +8,7 @@ import { useLenis } from "lenis/react";
  * prefers-reduced-motion.
  *
  * Lenis already subtracts the CSS `scroll-padding-top`, so no extra offset
- * is needed here — adding one would double the sticky-nav clearance.
+ * is needed here - adding one would double the sticky-nav clearance.
  */
 export default function ScrollManager() {
   const { pathname, hash } = useLocation();

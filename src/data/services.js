@@ -1,6 +1,6 @@
 /**
- * Editable services data — synced with the "Portfolio 2026" deck (slide 35).
- * Keep descriptions short and specific. Add or remove entries freely —
+ * Editable services data - synced with the "Portfolio 2026" deck (slide 35).
+ * Keep descriptions short and specific. Add or remove entries freely -
  * the navigation count is defined in src/components/NavLinks.jsx.
  */
 export const services = [
@@ -15,7 +15,7 @@ export const services = [
     number: "02",
     title: "Design Systems",
     description:
-      "Tokens, components, and documentation that keep a product consistent while it grows — and make handoff to developers uneventful.",
+      "Tokens, components, and documentation that keep a product consistent while it grows - and make handoff to developers uneventful.",
     deliverables: ["Tokens", "Components", "Documentation", "Handoff"],
   },
   {

@@ -52,7 +52,7 @@ export default function StickyNav() {
               <a
                 href="#home"
                 className="text-sm font-semibold tracking-[-0.03em]"
-                aria-label="Salman Alfarizi — back to top"
+                aria-label="Salman Alfarizi - back to top"
               >
                 SA<span className="text-muted">.</span>
               </a>

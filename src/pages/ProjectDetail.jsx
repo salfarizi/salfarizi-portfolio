@@ -413,10 +413,7 @@ function BrandGuideline({ project }) {
         ))}
       </div>
 
-      <div
-        className="mt-8 border-t pt-6"
-        style={{ borderColor: t.line }}
-      >
+      <div className="mt-8 border-t pt-6" style={{ borderColor: t.line }}>
         <div className="flex items-baseline justify-between gap-3">
           <p
             className="text-[9px] uppercase tracking-[0.18em]"
@@ -450,7 +447,7 @@ function BrandGuideline({ project }) {
               <div className="flex h-[78px] items-center justify-center">
                 {form.tile ? (
                   <span
-                    className="grid h-[58px] w-[58px] place-items-center rounded-[14px]"
+                    className="grid h-[60px] w-[60px] place-items-center rounded-[15px]"
                     style={{ backgroundColor: form.tile }}
                   >
                     <img
@@ -678,9 +675,7 @@ function GalleryTile({ item, defaultGround, span }) {
   }
 
   return (
-    <figure
-      className={`border border-line bg-surface p-2 ${wide ? span : ""}`}
-    >
+    <figure className={`border border-line bg-surface p-2 ${wide ? span : ""}`}>
       <div
         className={`flex items-center justify-center overflow-hidden ${padding} ${
           item.aspect ? "" : ratioClass
@@ -715,8 +710,8 @@ export default function ProjectDetail() {
 
   usePageMeta(
     project
-      ? `${project.title} — Salman Alfarizi`
-      : "Project not found — Salman Alfarizi",
+      ? `${project.title} - Salman Alfarizi`
+      : "Project not found - Salman Alfarizi",
     project
       ? `${project.title}: ${project.description}`
       : "The requested project could not be found.",
@@ -816,7 +811,7 @@ export default function ProjectDetail() {
             <div className="lg:col-span-8">
               <p className="eyebrow">
                 {project.category}
-                {project.year ? ` — ${project.year}` : ""}
+                {project.year ? ` - ${project.year}` : ""}
               </p>
               <h1 className="mt-4 text-[clamp(2.75rem,8.5vw,8.5rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
                 {project.title}
@@ -843,10 +838,7 @@ export default function ProjectDetail() {
                 {project.tags.map((tag, index) => (
                   <span key={tag} className="inline-flex items-center gap-3">
                     {index > 0 ? (
-                      <span
-                        className="h-2.5 w-px bg-line"
-                        aria-hidden="true"
-                      />
+                      <span className="h-2.5 w-px bg-line" aria-hidden="true" />
                     ) : null}
                     {tag}
                   </span>
@@ -1033,25 +1025,8 @@ export default function ProjectDetail() {
                   index="07"
                   title={caseStudy.finalTitle ?? "Final UI"}
                 >
-                <figure>
-                  {project.finalBare ? (
-                    <img
-                      src={project.finalImage ?? project.image}
-                      alt={`${project.title} ${
-                        project.kind === "logo"
-                          ? "final logo artwork"
-                          : "final interface artwork"
-                      }`}
-                      className="h-auto w-full rounded-[20px]"
-                      width={project.finalImageWidth ?? project.imageWidth ?? 1920}
-                      height={
-                        project.finalImageHeight ?? project.imageHeight ?? 1080
-                      }
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <div className="overflow-hidden rounded-[2px] border border-line bg-surface p-2">
+                  <figure>
+                    {project.finalBare ? (
                       <img
                         src={project.finalImage ?? project.image}
                         alt={`${project.title} ${
@@ -1059,22 +1034,47 @@ export default function ProjectDetail() {
                             ? "final logo artwork"
                             : "final interface artwork"
                         }`}
-                        className="h-auto w-full"
+                        className="h-auto w-full rounded-[20px]"
                         width={
                           project.finalImageWidth ?? project.imageWidth ?? 1920
                         }
                         height={
-                          project.finalImageHeight ?? project.imageHeight ?? 1080
+                          project.finalImageHeight ??
+                          project.imageHeight ??
+                          1080
                         }
                         loading="lazy"
                         decoding="async"
                       />
-                    </div>
-                  )}
-                  <figcaption className="mt-3 text-xs leading-relaxed text-muted">
-                    {caseStudy.finalUiCaption}
-                  </figcaption>
-                </figure>
+                    ) : (
+                      <div className="overflow-hidden rounded-[2px] border border-line bg-surface p-2">
+                        <img
+                          src={project.finalImage ?? project.image}
+                          alt={`${project.title} ${
+                            project.kind === "logo"
+                              ? "final logo artwork"
+                              : "final interface artwork"
+                          }`}
+                          className="h-auto w-full"
+                          width={
+                            project.finalImageWidth ??
+                            project.imageWidth ??
+                            1920
+                          }
+                          height={
+                            project.finalImageHeight ??
+                            project.imageHeight ??
+                            1080
+                          }
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
+                    <figcaption className="mt-3 text-xs leading-relaxed text-muted">
+                      {caseStudy.finalUiCaption}
+                    </figcaption>
+                  </figure>
                 </CaseBlockWide>
               )}
 
@@ -1096,7 +1096,7 @@ export default function ProjectDetail() {
                 </h2>
                 <p className="mt-3 text-sm text-secondary">
                   {nextProject.category}
-                  {nextProject.year ? ` — ${nextProject.year}` : ""}
+                  {nextProject.year ? ` - ${nextProject.year}` : ""}
                 </p>
               </div>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
@@ -1106,7 +1106,7 @@ export default function ProjectDetail() {
           </section>
 
           <p className="mt-16 text-[10px] uppercase tracking-[0.16em] text-muted">
-            {profile.name} — {profile.location}
+            {profile.name} - {profile.location}
           </p>
         </div>
       </main>

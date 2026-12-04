@@ -1,14 +1,14 @@
 /**
- * Editable project data — synced with the "Portfolio 2026" deck.
+ * Editable project data - synced with the "Portfolio 2026" deck.
  *
  * Fields:
  *   slug, title, category, year, description, tags, image, imageAlt,
  *   role, timeline, tagline, metrics, accent, palette, type, gallery,
  *   caseStudy
- *   kind            — optional, "logo" for identity projects
+ *   kind            - optional, "logo" for identity projects
  *   finalImage / finalImageWidth / finalImageHeight
- *                   — optional, artwork for the "Final UI" section
- *   explorationTitle / finalTitle — optional section labels
+ *                   - optional, artwork for the "Final UI" section
+ *   explorationTitle / finalTitle - optional section labels
  *
  * `year` is optional: when omitted, the UI hides it everywhere.
  * `metrics`, `palette`, `type`, and `gallery` are all optional: sections that
@@ -62,7 +62,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-splash.webp",
         alt: "GarasiSeken splash screen with the wordmark and the line “Jual beli mobil bekas, lebih jelas dan terpercaya”",
-        caption: "Splash — the promise before the product: clear, verified, transparent",
+        caption: "Splash - the promise before the product: clear, verified, transparent",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -70,7 +70,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-onboarding.webp",
         alt: "GarasiSeken onboarding screen with verified-listing messaging and the 12,480 live listings, 250 dealers, and 4.9 rating stats",
-        caption: "Onboarding — verification first, then 12,480 live listings",
+        caption: "Onboarding - verification first, then 12,480 live listings",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -78,7 +78,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-masuk.webp",
         alt: "GarasiSeken sign-in screen with phone and password fields, remember-me, Google and Apple sign-in",
-        caption: "Masuk — phone and password, with social sign-in as a shortcut",
+        caption: "Masuk - phone and password, with social sign-in as a shortcut",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -86,7 +86,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-daftar.webp",
         alt: "GarasiSeken registration screen with name, phone, email, password, and consent fields",
-        caption: "Daftar — four fields, one consent, under a minute",
+        caption: "Daftar - four fields, one consent, under a minute",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -94,7 +94,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-lupa-sandi.webp",
         alt: "GarasiSeken password reset screen offering an SMS or WhatsApp code to the registered number",
-        caption: "Lupa sandi — reset by SMS or WhatsApp, same number",
+        caption: "Lupa sandi - reset by SMS or WhatsApp, same number",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -102,7 +102,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-verifikasi-otp.webp",
         alt: "GarasiSeken OTP screen with six code boxes, a resend timer, and a numeric keypad",
-        caption: "Verifikasi OTP — six digits, auto-advance keypad, resend timer",
+        caption: "Verifikasi OTP - six digits, auto-advance keypad, resend timer",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -110,7 +110,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-beranda.webp",
         alt: "GarasiSeken home screen with location, editor's pick carousel, body-type shortcuts, and verified dealer cards",
-        caption: "Beranda — editor's picks, body-type shortcuts, and verified dealers",
+        caption: "Beranda - editor's picks, body-type shortcuts, and verified dealers",
         group: "Browse & contact",
         ground: "ink",
         ratio: "9/19",
@@ -118,7 +118,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-hasil-pencarian.webp",
         alt: "GarasiSeken search results for HR-V showing 128 cars found and a relevance sort",
-        caption: "Hasil pencarian — 128 cars for “HR-V”, relevance first",
+        caption: "Hasil pencarian - 128 cars for “HR-V”, relevance first",
         group: "Browse & contact",
         ground: "ink",
         ratio: "9/19",
@@ -126,7 +126,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-filter.webp",
         alt: "GarasiSeken filter sheet with brand, price range, year range, transmission, and body-type controls",
-        caption: "Filter — price, year, transmission, and body type in one sheet",
+        caption: "Filter - price, year, transmission, and body type in one sheet",
         group: "Browse & contact",
         ground: "ink",
         ratio: "9/19",
@@ -134,7 +134,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-detail.webp",
         alt: "GarasiSeken vehicle detail screen for a Honda HR-V 1.5 SE with photo counter, price, specs, description, and seller",
-        caption: "Detail kendaraan — twelve photos, specs, location, and a direct line to the seller",
+        caption: "Detail kendaraan - twelve photos, specs, location, and a direct line to the seller",
         group: "Browse & contact",
         ground: "ink",
         ratio: "9/19",
@@ -142,7 +142,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-favorit.webp",
         alt: "GarasiSeken saved-cars screen listing eight favourites with a price-alert toggle",
-        caption: "Favorit — saved cars with price-drop alerts",
+        caption: "Favorit - saved cars with price-drop alerts",
         group: "Browse & contact",
         ground: "ink",
         ratio: "9/19",
@@ -150,7 +150,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-chat.webp",
         alt: "GarasiSeken seller chat with the listing card, quick replies, photo messages, and a message composer",
-        caption: "Chat penjual — listing context, quick replies, and photo sharing",
+        caption: "Chat penjual - listing context, quick replies, and photo sharing",
         group: "Browse & contact",
         ground: "ink",
         ratio: "9/19",
@@ -158,7 +158,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-jual-1-data.webp",
         alt: "GarasiSeken sell flow step one asking for vehicle data with a save-draft action",
-        caption: "Langkah 1 — Data kendaraan: start from the STNK, save a draft",
+        caption: "Langkah 1 - Data kendaraan: start from the STNK, save a draft",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -166,7 +166,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-jual-2-spesifikasi.webp",
         alt: "GarasiSeken sell flow step two collecting year, mileage, transmission, fuel, and body type",
-        caption: "Langkah 2 — Spesifikasi: year, mileage, transmission, fuel, body",
+        caption: "Langkah 2 - Spesifikasi: year, mileage, transmission, fuel, body",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -174,7 +174,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-jual-3-harga.webp",
         alt: "GarasiSeken sell flow step three setting one open asking price with a negotiation toggle",
-        caption: "Langkah 3 — Harga: one open price, no “call for price”",
+        caption: "Langkah 3 - Harga: one open price, no “call for price”",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -182,7 +182,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-jual-4-deskripsi.webp",
         alt: "GarasiSeken sell flow step four with description prompts and a condition checklist",
-        caption: "Langkah 4 — Deskripsi & kondisi: prompts, not a blank box",
+        caption: "Langkah 4 - Deskripsi & kondisi: prompts, not a blank box",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -190,7 +190,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-jual-5-foto.webp",
         alt: "GarasiSeken sell flow step five photo upload grid with cover photo, twelve-photo target, and photo tips",
-        caption: "Langkah 5 — Foto: cover, four angles, interior, no filters",
+        caption: "Langkah 5 - Foto: cover, four angles, interior, no filters",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -198,7 +198,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-jual-6-penjual.webp",
         alt: "GarasiSeken sell flow step six collecting seller identity and verification details",
-        caption: "Langkah 6 — Data penjual: the verification behind the badge",
+        caption: "Langkah 6 - Data penjual: the verification behind the badge",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -206,7 +206,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-jual-7-tinjau.webp",
         alt: "GarasiSeken sell flow step seven reviewing the finished listing before submission",
-        caption: "Langkah 7 — Tinjau & terbitkan: one last look before review",
+        caption: "Langkah 7 - Tinjau & terbitkan: one last look before review",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -214,7 +214,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-preview.webp",
         alt: "GarasiSeken listing preview showing the buyer's view with edit action and a 1×24 hour review note",
-        caption: "Preview iklan — the buyer's view before it goes live",
+        caption: "Preview iklan - the buyer's view before it goes live",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -222,7 +222,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-iklan-saya.webp",
         alt: "GarasiSeken my-listings screen with active, pending, and sold tabs plus seven-day performance stats",
-        caption: "Iklan saya — active, pending, and sold listings with 7-day performance",
+        caption: "Iklan saya - active, pending, and sold listings with 7-day performance",
         group: "Sell & publish",
         ground: "ink",
         ratio: "9/19",
@@ -230,7 +230,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-notifikasi.webp",
         alt: "GarasiSeken notification feed grouped by listing, chat, price, and promo with today and yesterday sections",
-        caption: "Notifikasi — listing approval, seller replies, and price drops",
+        caption: "Notifikasi - listing approval, seller replies, and price drops",
         group: "Updates & profile",
         ground: "ink",
         ratio: "9/19",
@@ -238,7 +238,7 @@ export const projects = [
       {
         src: "/images/projects/garasiseken/screen-profil.webp",
         alt: "GarasiSeken profile screen with listing, sold, and favourite counts and seller verification progress",
-        caption: "Profil — saved cars, chats, and seller verification progress",
+        caption: "Profil - saved cars, chats, and seller verification progress",
         group: "Updates & profile",
         ground: "ink",
         ratio: "9/19",
@@ -246,15 +246,15 @@ export const projects = [
     ],
     caseStudy: {
       overview:
-        "GarasiSeken is a used-car marketplace built on three promises: search-first, photo-first, and trust by design. The work covers the whole product — the brand and monogram, the browse and compare flows, the seven-step sell flow, and the 16-component design system it all sits on.",
+        "GarasiSeken is a used-car marketplace built on three promises: search-first, photo-first, and trust by design. The work covers the whole product - the brand and monogram, the browse and compare flows, the seven-step sell flow, and the 16-component design system it all sits on.",
       background:
         "Buying a used car is a trust problem before it is a design problem. Listings hide the price, photos are borrowed from the brochure, and the seller is a phone number that may not answer. GarasiSeken starts from the opposite premise: a used car should feel as clear as a new one.",
       problem:
-        "Buyers need to compare real cars, at real prices, from sellers who can be reached — without leaving the app or guessing what a listing actually is. Sellers need a path from photos to a live listing that does not require a laptop.",
+        "Buyers need to compare real cars, at real prices, from sellers who can be reached - without leaving the app or guessing what a listing actually is. Sellers need a path from photos to a live listing that does not require a laptop.",
       goals: [
         "Make search the first thing a buyer can do, not the last.",
         "Show honest photos and an open price on every listing.",
-        "Carry trust signals — verification, ownership, location — into the card itself.",
+        "Carry trust signals - verification, ownership, location - into the card itself.",
         "Keep the sell flow to seven steps from photos to review.",
       ],
       process: [
@@ -281,7 +281,7 @@ export const projects = [
         {
           title: "Trust by design",
           description:
-            "Verification badges, ownership count, kilometre and transmission facts, and a direct chat to the seller sit on the card — not behind a detail screen.",
+            "Verification badges, ownership count, kilometre and transmission facts, and a direct chat to the seller sit on the card - not behind a detail screen.",
         },
       ],
       explorationTitle: "All 23 screens",
@@ -299,7 +299,7 @@ export const projects = [
     year: "2025",
     tagline: "Find your flavor, map your way.",
     description:
-      "A culinary discovery app that puts the map first: what is busy right now, what is still hidden, and what is worth the trip — all in Bahasa Indonesia, with honest photos and a single coral accent.",
+      "A culinary discovery app that puts the map first: what is busy right now, what is still hidden, and what is worth the trip - all in Bahasa Indonesia, with honest photos and a single coral accent.",
     tags: ["Creative Direction", "Brand Identity", "UI/UX", "Art Direction"],
     image: "/images/projects/meatmap.webp",
     imageWidth: 1920,
@@ -335,7 +335,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-splash.webp",
         alt: "Splash screen with the MeatMap app icon and the line “Find Your Flavor, Map Your Way” on coral",
-        caption: "Splash — the promise before the map: find your flavor, map your way",
+        caption: "Splash - the promise before the map: find your flavor, map your way",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -343,7 +343,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-onboarding.webp",
         alt: "MeatMap onboarding with a sate photo, the line “Temukan rasa yang lagi ramai di sekitarmu”, three reasons, and a Mulai jelajah button",
-        caption: "Onboarding — map first, trending split from hidden gems, save as a food trip",
+        caption: "Onboarding - map first, trending split from hidden gems, save as a food trip",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -351,7 +351,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-izin-lokasi.webp",
         alt: "MeatMap location permission sheet, step one of two, explaining nearby recommendations and offering a manual city",
-        caption: "Izin lokasi — ask once, say why, then offer a manual city",
+        caption: "Izin lokasi - ask once, say why, then offer a manual city",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -359,7 +359,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-lokasi-manual.webp",
         alt: "MeatMap manual location sheet over a dimmed map with Bandung, Jakarta, and Yogyakarta listed with place counts",
-        caption: "Lokasi manual — Bandung, Jakarta, Yogyakarta, or browse with no location",
+        caption: "Lokasi manual - Bandung, Jakarta, Yogyakarta, or browse with no location",
         group: "Brand & entry",
         ground: "ink",
         ratio: "9/19",
@@ -367,7 +367,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-home.webp",
         alt: "MeatMap home screen with the Lagi pengen makan apa hero, five categories, trending places, and a hidden gem card",
-        caption: "Home — “Lagi pengen makan apa?”, five categories, trending and hidden gems",
+        caption: "Home - “Lagi pengen makan apa?”, five categories, trending and hidden gems",
         group: "Map & discovery",
         ground: "ink",
         ratio: "9/19",
@@ -375,7 +375,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-explore-map.webp",
         alt: "MeatMap explore map with coral pins, a cluster count, a place preview card, and a nearby list sheet",
-        caption: "Explore — pins, a preview card, and a nearby list that swaps with the map",
+        caption: "Explore - pins, a preview card, and a nearby list that swaps with the map",
         group: "Map & discovery",
         ground: "ink",
         ratio: "9/19",
@@ -383,7 +383,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-peta-gagal.webp",
         alt: "MeatMap map error state with an offline banner, three checks, a retry button, and a list fallback",
-        caption: "Peta gagal — a failed map still lists the places, with a retry",
+        caption: "Peta gagal - a failed map still lists the places, with a retry",
         group: "Map & discovery",
         ground: "ink",
         ratio: "9/19",
@@ -391,7 +391,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-place-detail.webp",
         alt: "MeatMap place detail for Sate Maranggi Haji Yetty with a five-photo gallery, rating, price range, opening hours, and three reasons to visit",
-        caption: "Place detail — rating, price, hours, and three reasons to come",
+        caption: "Place detail - rating, price, hours, and three reasons to come",
         group: "Map & discovery",
         ground: "ink",
         ratio: "9/19",
@@ -399,7 +399,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-place-detail-lanjutan.webp",
         alt: "MeatMap place detail continued with location and hours, facilities, a 4.7 review summary, and a review",
-        caption: "Detail lanjutan — location, hours, facilities, and the review summary",
+        caption: "Detail lanjutan - location, hours, facilities, and the review summary",
         group: "Map & discovery",
         ground: "ink",
         ratio: "9/19",
@@ -407,7 +407,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-hasil-cari.webp",
         alt: "MeatMap search results for “batagor” with open-now, nearest, and rating filters and seven results",
-        caption: "Hasil cari — seven batagor, each with rating, price, distance, and open state",
+        caption: "Hasil cari - seven batagor, each with rating, price, distance, and open state",
         group: "Search & saved",
         ground: "ink",
         ratio: "9/19",
@@ -415,7 +415,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-cari-kosong.webp",
         alt: "MeatMap empty search for “sushi bogor” with suggested searches and categories to browse",
-        caption: "Cari kosong — a dead end that suggests “sate maranggi” instead",
+        caption: "Cari kosong - a dead end that suggests “sate maranggi” instead",
         group: "Search & saved",
         ground: "ink",
         ratio: "9/19",
@@ -423,7 +423,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-tersimpan.webp",
         alt: "MeatMap saved screen with three food-trip collections and the places saved into them",
-        caption: "Tersimpan — three collections and the places saved into them",
+        caption: "Tersimpan - three collections and the places saved into them",
         group: "Search & saved",
         ground: "ink",
         ratio: "9/19",
@@ -431,7 +431,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-koleksi-detail.webp",
         alt: "MeatMap collection Food Trip Bandung with eight stops in walking order, distances, and a button to open the route on the map",
-        caption: "Koleksi — an eight-stop route in walking order, ready for the map",
+        caption: "Koleksi - an eight-stop route in walking order, ready for the map",
         group: "Search & saved",
         ground: "ink",
         ratio: "9/19",
@@ -439,7 +439,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-tulis-review.webp",
         alt: "MeatMap review form for Batagor Kingsley with five stars, quick tags, a written review, and a photo",
-        caption: "Tulis review — stars, quick tags, and a prompt that starts the sentence",
+        caption: "Tulis review - stars, quick tags, and a prompt that starts the sentence",
         group: "Review & profile",
         ground: "ink",
         ratio: "9/19",
@@ -447,7 +447,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-notifikasi.webp",
         alt: "MeatMap notification feed with a busy place, a hidden gem, a reply to a review, and a saved collection",
-        caption: "Notifikasi — busy places, hidden gems, replies, and collection saves",
+        caption: "Notifikasi - busy places, hidden gems, replies, and collection saves",
         group: "Review & profile",
         ground: "ink",
         ratio: "9/19",
@@ -455,7 +455,7 @@ export const projects = [
       {
         src: "/images/projects/meatmap/screen-profil.webp",
         alt: "MeatMap profile for Dimas Pratama with food explorer level 3, saved, review, collection, and photo counts, and notification settings",
-        caption: "Profil — explorer level, four counts, and what the app may notify",
+        caption: "Profil - explorer level, four counts, and what the app may notify",
         group: "Review & profile",
         ground: "ink",
         ratio: "9/19",
@@ -463,11 +463,11 @@ export const projects = [
     ],
     caseStudy: {
       overview:
-        "MeatMap is a culinary discovery app that puts the map first. It answers one question — where should we eat, right now? — with what is busy, what is still hidden, and what is worth the trip. The work spans brand direction, the product UI in two flows, the pre-launch content, and the design of 26 components.",
+        "MeatMap is a culinary discovery app that puts the map first. It answers one question - where should we eat, right now? - with what is busy, what is still hidden, and what is worth the trip. The work spans brand direction, the product UI in two flows, the pre-launch content, and the design of 26 components.",
       background:
         "Food discovery in Indonesia lives in screenshots and group chats. Recommendations arrive as a pin with no context: no price range, no sense of whether it is busy, no reason to go. MeatMap replaces the screenshot with a map that shows the same information the person sharing it would have told you.",
       problem:
-        "People deciding where to eat need distance, price, and a reason — in that order. An app that starts with a feed makes them read before they can choose, and a place they cannot judge in one card is a place they do not go.",
+        "People deciding where to eat need distance, price, and a reason - in that order. An app that starts with a feed makes them read before they can choose, and a place they cannot judge in one card is a place they do not go.",
       goals: [
         "Put the map in front of the feed so location is the first decision.",
         "Show a card a person can judge without opening it: rating, price, distance, reason.",
@@ -483,7 +483,7 @@ export const projects = [
         {
           title: "Product structure",
           description:
-            "17 screens across two flows — discovery (home, map, place, review) and saving a trip (search, saved, collections, route) — with the map reachable in one tap from anywhere.",
+            "17 screens across two flows - discovery (home, map, place, review) and saving a trip (search, saved, collections, route) - with the map reachable in one tap from anywhere.",
         },
         {
           title: "Trust",
@@ -506,7 +506,7 @@ export const projects = [
       finalUiCaption:
         "Coral never sets body copy and never fills a screen; photos supply the rest of the colour. Home, explore, and detail share one component set.",
       outcome:
-        "The mark reads at 16 px in the map bar and at 120 px on a poster, and the fork is never redrawn by hand. The product ships as 17 screens, 26 components, and two flows — with the map, not the feed, as the front door.",
+        "The mark reads at 16 px in the map bar and at 120 px on a poster, and the fork is never redrawn by hand. The product ships as 17 screens, 26 components, and two flows - with the map, not the feed, as the front door.",
     },
   },
   {
@@ -516,7 +516,7 @@ export const projects = [
     year: "2025",
     tagline: "One dashboard, every store.",
     description:
-      "A Bootstrap admin template for e-commerce: sales statistics, products, orders, and customers. Sold as a reusable template, so every screen stays modular — light and dark alike.",
+      "A Bootstrap admin template for e-commerce: sales statistics, products, orders, and customers. Sold as a reusable template, so every screen stays modular - light and dark alike.",
     tags: ["Dashboard UI", "Design System", "Bootstrap", "Light & Dark"],
     image: "/images/projects/tuki.webp",
     imageWidth: 1920,
@@ -528,7 +528,7 @@ export const projects = [
     imageAlt:
       "Tuki Admin cover: the Tuki lockup and title, with tilted browser windows showing the dashboard in light and dark themes",
     role: "UI/UX, design system, handoff",
-    timeline: "2025 — IAM Studio",
+    timeline: "2025 - IAM Studio",
     accent: "#6558E8",
     metrics: [
       { value: "11", label: "Screens" },
@@ -580,7 +580,7 @@ export const projects = [
         {
           title: "Architecture",
           description:
-            "A sitemap for every module — overview, catalogue, sales, workspace — so the sidebar never becomes a list of surprises.",
+            "A sitemap for every module - overview, catalogue, sales, workspace - so the sidebar never becomes a list of surprises.",
         },
         {
           title: "Components",
@@ -655,7 +655,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/desktop-01.webp",
         alt: "DRP Law Firm desktop hero and about: the navigation, the headline “Legal guidance built around your best interests.”, the Lady Justice photograph, then the about section and its three principles",
         caption:
-          "Desktop 1440 — hero and about: the nav, the headline, the Lady Justice photograph, then the firm’s approach and three principles",
+          "Desktop 1440 - hero and about: the nav, the headline, the Lady Justice photograph, then the firm’s approach and three principles",
         group: "Desktop",
         ground: "paper",
         bare: true,
@@ -666,7 +666,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/desktop-02.webp",
         alt: "DRP Law Firm desktop practice areas and approach: three service cards for corporate, disputes, and property, then the four principles on forest",
         caption:
-          "Practice areas and the approach — three service cards, then the four principles on forest",
+          "Practice areas and the approach - three service cards, then the four principles on forest",
         group: "Desktop",
         ground: "paper",
         bare: true,
@@ -677,7 +677,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/desktop-03.webp",
         alt: "DRP Law Firm desktop process and people: the four-step path from initial enquiry to next steps, then the three lawyers with their practice lines",
         caption:
-          "Process and people — the four-step path, then the three lawyers with their practice lines",
+          "Process and people - the four-step path, then the three lawyers with their practice lines",
         group: "Desktop",
         ground: "paper",
         bare: true,
@@ -688,7 +688,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/desktop-04.webp",
         alt: "DRP Law Firm desktop insights and FAQ: the lead article, three secondary reads, a pull quote, and four common questions",
         caption:
-          "Insights and FAQ — the lead article, three secondary reads, a pull quote, and four questions",
+          "Insights and FAQ - the lead article, three secondary reads, a pull quote, and four questions",
         group: "Desktop",
         ground: "paper",
         bare: true,
@@ -699,7 +699,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/desktop-05.webp",
         alt: "DRP Law Firm desktop enquiry and footer: the call to action, the enquiry form with its field states, the contact details, and the forest footer",
         caption:
-          "Enquiry and footer — the call to action, the form and its field states, contact details, and the forest footer",
+          "Enquiry and footer - the call to action, the form and its field states, contact details, and the forest footer",
         group: "Desktop",
         ground: "paper",
         bare: true,
@@ -710,7 +710,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/tablet-hero.webp",
         alt: "The DRP Law Firm landing page at tablet width: the navigation collapses to a menu button, the hero photograph drops below the copy, and both actions stay full width",
         caption:
-          "Tablet 768 — the hero reflowed: the nav folds into a menu button, the photograph drops below the copy, and both actions stay full width",
+          "Tablet 768 - the hero reflowed: the nav folds into a menu button, the photograph drops below the copy, and both actions stay full width",
         group: "Tablet",
         ground: "paper",
         bare: true,
@@ -721,7 +721,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/tablet-full.webp",
         alt: "The DRP Law Firm landing page at tablet width in four columns, with the hero photograph below the copy and the practice cards stacked",
         caption:
-          "Tablet 768 — the whole page: practice cards stack, the process keeps two columns, and the people row becomes a column",
+          "Tablet 768 - the whole page: practice cards stack, the process keeps two columns, and the people row becomes a column",
         group: "Tablet",
         ground: "paper",
         bare: true,
@@ -732,7 +732,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/mobile-full.webp",
         alt: "The DRP Law Firm landing page at mobile width in six columns, covering the hero, practice areas, process, people, insights, and the enquiry form",
         caption:
-          "Mobile 390 — the whole page in six columns, from the hero and practice areas to the process, people, insights, and the enquiry form",
+          "Mobile 390 - the whole page in six columns, from the hero and practice areas to the process, people, insights, and the enquiry form",
         group: "Mobile",
         ground: "paper",
         bare: true,
@@ -743,7 +743,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/screen-mobile-hero.webp",
         alt: "DRP Law Firm mobile hero: the crest header, the eyebrow, “Legal guidance built around your best interests.”, two actions, and the Lady Justice photograph",
         caption:
-          "Mobile hero — one gold line, two full-width actions, and the photograph carrying the mood",
+          "Mobile hero - one gold line, two full-width actions, and the photograph carrying the mood",
         group: "Mobile",
         ground: "ink",
         ratio: "9/19",
@@ -752,7 +752,7 @@ export const projects = [
         src: "/images/projects/drplawfirm/screen-mobile-menu.webp",
         alt: "DRP Law Firm mobile menu open: five navigation links and a consultation action over the dimmed page",
         caption:
-          "Menu open — five links and the consultation action, over the dimmed page",
+          "Menu open - five links and the consultation action, over the dimmed page",
         group: "Mobile",
         ground: "ink",
         ratio: "9/19",
@@ -761,7 +761,7 @@ export const projects = [
         kind: "brand",
         group: "Brand & tokens",
         caption:
-          "The system in the browser — palette, type roles, and the component set, built from the same tokens as the site",
+          "The system in the browser - palette, type roles, and the component set, built from the same tokens as the site",
         note: "Four core colours and three typefaces. Gold is an accent and never a surface; body copy stays in Inter, and the serif is reserved for the sentence that has to land.",
         palette: [
           { name: "DRP Forest", hex: "#0E3934" },
@@ -787,7 +787,7 @@ export const projects = [
         "A prospective client has to decide, in one scroll, whether this firm is serious and whether they can talk to it. The site has to carry authority and plain language at the same time, in English and Bahasa Indonesia.",
       goals: [
         "Build credibility without looking severe.",
-        "Keep a single accent — gold — for the crest and hairlines only.",
+        "Keep a single accent - gold - for the crest and hairlines only.",
         "Design desktop, tablet, and mobile from one token set.",
         "Leave firm facts as editable placeholders, not hard-coded copy.",
       ],
@@ -805,7 +805,7 @@ export const projects = [
         {
           title: "Website UI",
           description:
-            "Desktop, tablet, and mobile layouts for the full landing page — hero, about the firm, practice areas, approach, and insights.",
+            "Desktop, tablet, and mobile layouts for the full landing page - hero, about the firm, practice areas, approach, and insights.",
         },
         {
           title: "Content model",
@@ -901,8 +901,8 @@ export const projects = [
       },
       label: "Identity guideline",
       year: "2026",
-      lockup: "/images/projects/genproject/lockup.png",
-      lockupAlt: "Gen Project lockup",
+      lockup: "/images/projects/genproject/lockup-reverse.png",
+      lockupAlt: "Gen Project reverse lockup",
       mark: "/images/projects/genproject/mark-do.png",
       markAlt:
         "Gen Project monogram: an outer blueprint-blue arc with an inner signal-orange stroke",
@@ -969,7 +969,7 @@ export const projects = [
           bg: "#0747B5",
           ink: "#F4F6F9",
           src: "/images/projects/genproject/mark-do.png",
-          imgClass: "h-[56%]",
+          imgClass: "h-[30px]",
           tile: "#F4F6F9",
         },
       ],
@@ -1055,7 +1055,7 @@ export const projects = [
         {
           title: "Guideline",
           description:
-            "Clear space, minimum sizes, four grounds, and the colour and type sheets — enough for any new project to apply the mark without asking.",
+            "Clear space, minimum sizes, four grounds, and the colour and type sheets - enough for any new project to apply the mark without asking.",
         },
       ],
       wireframes: ["Monogram", "Lockup", "Applications"],
@@ -1069,7 +1069,7 @@ export const projects = [
     category: "Logo & Brand Identity",
     tagline: "Two slashes, one voice.",
     description:
-      "An identity for a product writing studio: two parallel strokes on the same angle, read as a comment mark in code — and as a voice that explains digital products in language people can use.",
+      "An identity for a product writing studio: two parallel strokes on the same angle, read as a comment mark in code - and as a voice that explains digital products in language people can use.",
     tags: ["Logo Design", "Brand Identity", "Verbal Identity", "Content"],
     image: "/images/projects/soara.webp",
     imageWidth: 1920,
@@ -1199,7 +1199,7 @@ export const projects = [
           bg: "#101613",
           ink: "#F5F7F4",
           src: "/images/projects/soara/icon-mark.png",
-          imgClass: "h-[56%]",
+          imgClass: "h-[30px]",
           tile: "#01FE79",
         },
       ],
@@ -1252,7 +1252,7 @@ export const projects = [
       overview:
         "Soara is a product writing studio, and its identity starts where the work does: in the comment. Two parallel strokes on the same angle read as a code comment and as a voice that explains a product in plain language.",
       background:
-        "Documentation is usually written by the team, for the team. A studio that writes it for everyone needs a mark that signals explanation rather than authority — something closer to a note in the margin than a corporate stamp.",
+        "Documentation is usually written by the team, for the team. A studio that writes it for everyone needs a mark that signals explanation rather than authority - something closer to a note in the margin than a corporate stamp.",
       problem:
         "The mark has to work as a favicon and on signage, read in one colour on paper, and never turn into a literal letter S while doing it.",
       goals: [

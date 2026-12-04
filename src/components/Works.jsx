@@ -99,7 +99,7 @@ export default function Works() {
                   </div>
                   <p className="mt-2 px-1 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
                     {active.title}
-                    {active.year ? ` — ${active.year}` : ""}
+                    {active.year ? ` - ${active.year}` : ""}
                   </p>
                 </div>
               </motion.div>

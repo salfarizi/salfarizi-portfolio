@@ -1,4 +1,4 @@
-# Salman Alfarizi — Portfolio
+# Salman Alfarizi - Portfolio
 
 A premium, single-page portfolio for a UI/UX and creative designer, with a
 focused case-study system for six selected projects. The design is monochrome
@@ -7,44 +7,44 @@ restrained green availability accent.
 
 ## Features
 
-- **Editorial hero** — oversized outlined + solid name, centered portrait with
+- **Editorial hero** - oversized outlined + solid name, centered portrait with
   grayscale-to-color hover (tap to toggle on touch), availability status, social
   links, downloadable CV, and a direct contact call to action.
-- **Selected works** — asymmetric desktop grid, grayscale project artwork that
+- **Selected works** - asymmetric desktop grid, grayscale project artwork that
   reveals color on hover, a cursor-following preview on desktop, per-project
   metrics and accent colours, and six full case-study routes (four product
   projects and two identity projects).
-- **Case studies** — Overview, Background, Problem, Goals, Process, Wireframes,
+- **Case studies** - Overview, Background, Problem, Goals, Process, Wireframes,
   Final UI, and Outcome, plus next-project navigation.
-- **Playground** — a masonry gallery for photography, motion, and visual studies,
+- **Playground** - a masonry gallery for photography, motion, and visual studies,
   with support for native video players. Currently **unlisted** (reachable at
   `/playground` but not linked in the navigation or sitemap).
-- **Supporting sections** — Services, Experience, About, Contact, and Footer.
-- **Navigation** — Lenis inertial scrolling, scroll-linked parallax, a scroll
+- **Supporting sections** - Services, Experience, About, Contact, and Footer.
+- **Navigation** - Lenis inertial scrolling, scroll-linked parallax, a scroll
   progress line, smooth anchor scrolling with a compact sticky nav, active
   section highlighting, and a full-screen mobile menu with scroll lock.
-- **Accessible & responsive** — semantic landmarks, visible focus styles,
+- **Accessible & responsive** - semantic landmarks, visible focus styles,
   keyboard-operable portrait toggle, descriptive alt text, reduced-motion
   support, and layouts tested from 320 px to 1440 px.
-- **SEO ready** — every public route is prerendered to static HTML with its own
+- **SEO ready** - every public route is prerendered to static HTML with its own
   title, description, canonical URL, Open Graph/Twitter tags, and JSON-LD.
   Project Open Graph images are generated at build time, the sitemap is derived
   from `src/data/projects.js`, and there is a custom `404.html`.
 
 ## Tech stack
 
-| Layer | Choice |
-| --- | --- |
-| Framework | React 19 |
-| Build tool | Vite 8 |
-| Styling | Tailwind CSS 4 (`@tailwindcss/vite`) |
-| Motion | Framer Motion + Lenis |
-| Icons | Lucide React + custom social SVGs |
-| Routing | React Router DOM 7 |
-| Prerender | Node script + `sharp` (build-time) |
-| Font | Inter (Google Fonts) |
+| Layer      | Choice                               |
+| ---------- | ------------------------------------ |
+| Framework  | React 19                             |
+| Build tool | Vite 8                               |
+| Styling    | Tailwind CSS 4 (`@tailwindcss/vite`) |
+| Motion     | Framer Motion + Lenis                |
+| Icons      | Lucide React + custom social SVGs    |
+| Routing    | React Router DOM 7                   |
+| Prerender  | Node script + `sharp` (build-time)   |
+| Font       | Inter (Google Fonts)                 |
 
-JavaScript only — all source files are `.jsx` / `.js`; there is no TypeScript.
+JavaScript only - all source files are `.jsx` / `.js`; there is no TypeScript.
 
 ## Getting started
 
@@ -154,18 +154,18 @@ Edit `src/data/projects.js`. Each entry supports:
 {
   slug, title, category, description, tags, image, imageAlt,
   role, timeline, tagline,
-  imageWidth, imageHeight,   // optional — intrinsic size, defaults to 1920×1080
+  imageWidth, imageHeight,   // optional - intrinsic size, defaults to 1920×1080
   finalImage, finalImageWidth, finalImageHeight, finalBare,
                              // optional - artwork for the "Final UI" section;
                              // finalBare shows it edge to edge without the card
-  year,                      // optional — hidden in the UI when omitted
-  kind: "logo",              // optional — keeps logo gallery tiles on paper
-  accent,                    // optional — hex used for the card dot + highlights
-  metrics: [{ value, label }],   // optional — hidden when omitted
+  year,                      // optional - hidden in the UI when omitted
+  kind: "logo",              // optional - keeps logo gallery tiles on paper
+  accent,                    // optional - hex used for the card dot + highlights
+  metrics: [{ value, label }],   // optional - hidden when omitted
   palette: [{ name, hex, role, share }],
-                             // optional — palette strip in the sidebar; share (%)
+                             // optional - palette strip in the sidebar; share (%)
                              // also sizes the guideline's proportion bar
-  type: { family, scale, note }, // optional — typography sidebar block
+  type: { family, scale, note }, // optional - typography sidebar block
   guideline: { theme, label, year, lockup, mark, headline, intro, notes,
                quote, rules, forms, colourTitle, colourRules, typeTitle,
                type, typeNote, spacing },
@@ -195,14 +195,15 @@ its own framing: `ratio` (`"16/9"`, `"4/3"`, `"1/1"`, `"3/4"`, `"9/19"`, …), `
 (`"paper"` or `"ink"`), `tint` for a custom hex ground, `span: "wide"` to fill the
 row, and `inset` to shrink a mark that would otherwise touch the tile edges.
 Consecutive items that share a `group` render under one label, with the group's
-count on the right — used to read a 23-screen app as chapters instead of a wall.
+count on the right - used to read a 23-screen app as chapters instead of a wall.
 
 Items with a portrait screen ratio (`"9/19"`, `"9/16"`) skip the card frame: the
 image sits directly on the page with rounded corners and a soft shadow, so a
 long screen gallery stays airy. Any other item can do the same with `bare: true`
-— used for wide desktop screens and crops, where a card frame would only shrink
-the artwork. Marks, boards, and framed shots keep the bordered tile, which gives
-the artwork a defined edge.
+
+- used for wide desktop screens and crops, where a card frame would only shrink
+  the artwork. Marks, boards, and framed shots keep the bordered tile, which gives
+  the artwork a defined edge.
 
 Section 06 shows the work itself only: screens, boards, and a single mark where
 the project is an identity. Lockup tiles that just repeat the wordmark already
@@ -227,14 +228,14 @@ imageHeight: 1080,
 
 `scripts/optimize-images.mjs` regenerates the WebP whenever the PNG is newer, so
 replacing `meatmap.png` and restarting dev (or rebuilding) is enough. Generated
-`.webp` files are gitignored. Supporting artwork — logos, marks, app icons, and
-UI screens — lives in `public/images/projects/<slug>/` and is referenced from
+`.webp` files are gitignored. Supporting artwork - logos, marks, app icons, and
+UI screens - lives in `public/images/projects/<slug>/` and is referenced from
 `gallery`, the guideline panels, the "Final UI" image (`<slug>/final.webp`), and
 the case-study sidebar.
 
 Cards render artwork in a 16:9 frame with `object-contain`, so the full poster
 stays visible at every width; the project detail hero always shows the full
-image. Copy, metrics, and role lists are synced with the "Portfolio 2026" deck —
+image. Copy, metrics, and role lists are synced with the "Portfolio 2026" deck -
 update the deck and this file together.
 
 ### Playground
@@ -248,8 +249,8 @@ photography or motion stills (WebP/AVIF recommended).
 
 ### Services and experience
 
-- `src/data/services.js` — four services with deliverables.
-- `src/data/experience.js` — six roles with periods and descriptions.
+- `src/data/services.js` - four services with deliverables.
+- `src/data/experience.js` - six roles with periods and descriptions.
 
 The nav counts (`Work [06]`, `Services [04]`, `Experience [06]`) are defined in
 `src/components/NavLinks.jsx`. Update them if you add or remove entries.
@@ -259,13 +260,13 @@ The nav counts (`Work [06]`, `Services [04]`, `Experience [06]`) are defined in
 Design tokens live in the `@theme` block at the top of `src/styles/index.css`:
 
 ```css
---color-canvas: #f3f3f3;   /* page background */
---color-surface: #ffffff;  /* cards and surfaces */
---color-ink: #171717;      /* primary text / dark buttons */
+--color-canvas: #f3f3f3; /* page background */
+--color-surface: #ffffff; /* cards and surfaces */
+--color-ink: #171717; /* primary text / dark buttons */
 --color-secondary: #5f5f5f;
 --color-muted: #6f6f6f;
 --color-line: #e5e5e5;
---color-status: #21b66f;   /* availability dot */
+--color-status: #21b66f; /* availability dot */
 ```
 
 Typography uses `clamp()` throughout, so text scales fluidly rather than
@@ -281,9 +282,9 @@ const SITE_URL = "https://salfarizi-portfolio.vercel.app";
 
 If the production domain changes, update `SITE_URL` and the same host in:
 
-- `index.html` — canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD.
-- `public/robots.txt` — the `Sitemap:` line.
-- `src/data/siteMeta.js` — defaults used when navigating back to home.
+- `index.html` - canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD.
+- `public/robots.txt` - the `Sitemap:` line.
+- `src/data/siteMeta.js` - defaults used when navigating back to home.
 
 At build time `scripts/prerender.mjs`:
 
@@ -316,16 +317,16 @@ declare their own strings in their page components.
 every public route exists as `<route>/index.html` and the React app hydrates over
 it. Unknown paths get `dist/404.html`.
 
-**Vercel** — `vercel.json` only sets `trailingSlash: false`, so `/work/meatmap/`
+**Vercel** - `vercel.json` only sets `trailingSlash: false`, so `/work/meatmap/`
 redirects to `/work/meatmap`, which Vercel serves from
 `work/meatmap/index.html`. Keep the build command as `npm run build` and the
 output directory as `dist`.
 
-**Netlify** — build command `npm run build`, publish directory `dist`. Netlify
+**Netlify** - build command `npm run build`, publish directory `dist`. Netlify
 serves directory indexes and `404.html` automatically, so no `_redirects` file is
 required.
 
-**GitHub Pages / subdirectory hosting** — set `base` in `vite.config.js` and a
+**GitHub Pages / subdirectory hosting** - set `base` in `vite.config.js` and a
 matching `basename` on `<BrowserRouter>` in `src/main.jsx`, and update `SITE_URL`
 in the prerender script. GitHub Pages does serve `folder/index.html` at
 `/folder`.

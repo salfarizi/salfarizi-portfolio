@@ -5,7 +5,7 @@ import SocialLinks from "./SocialLinks";
 
 export default function Contact() {
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
-    "Project inquiry — Salman Alfarizi",
+    "Project inquiry - Salman Alfarizi",
   )}`;
 
   return (

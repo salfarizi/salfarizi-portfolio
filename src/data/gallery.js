@@ -6,11 +6,11 @@
  *
  * Supported fields:
  *   id, title, category, year
- *   src     — cover image (also used as the video poster)
- *   alt     — descriptive alt text
- *   ratio   — CSS aspect-ratio, e.g. "4 / 5", "4 / 3", "1 / 1"
- *   type    — "image" (default) or "video"
- *   video   — optional MP4/WebM path; when present a native player is rendered
+ *   src     - cover image (also used as the video poster)
+ *   alt     - descriptive alt text
+ *   ratio   - CSS aspect-ratio, e.g. "4 / 5", "4 / 3", "1 / 1"
+ *   type    - "image" (default) or "video"
+ *   video   - optional MP4/WebM path; when present a native player is rendered
  */
 export const gallery = [
   {
