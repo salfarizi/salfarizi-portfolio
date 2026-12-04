@@ -261,6 +261,386 @@ function BrandPanel({ item, span }) {
   );
 }
 
+/** The identity guideline, drawn on the brand's own ground. */
+function BrandShell({ theme, children }) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-[20px] px-5 py-7 shadow-[0_18px_44px_-26px_rgba(23,23,23,0.55)] ring-1 ring-black/[0.06] sm:px-9 sm:py-10"
+      style={{ backgroundColor: theme.ground, color: theme.ink }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: `linear-gradient(to right, ${theme.grid} 1px, transparent 1px), linear-gradient(to bottom, ${theme.grid} 1px, transparent 1px)`,
+          backgroundSize: "56px 56px",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: `radial-gradient(70% 55% at 88% 8%, ${theme.glow}, transparent 62%)`,
+        }}
+      />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+function BrandHeader({ project }) {
+  const { theme, label, year, lockup, lockupAlt } = project.guideline;
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <img src={lockup} alt={lockupAlt} className="h-6 w-auto sm:h-7" />
+      <span
+        className="text-[9px] uppercase tracking-[0.18em]"
+        style={{ color: theme.accent, fontFamily: theme.mono }}
+      >
+        {label} · {year}
+      </span>
+    </div>
+  );
+}
+
+function BrandGuideline({ project }) {
+  const g = project.guideline;
+  const t = g.theme;
+
+  return (
+    <BrandShell theme={t}>
+      <BrandHeader project={project} />
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
+        <div>
+          <p
+            className="text-[9px] uppercase tracking-[0.18em]"
+            style={{ color: t.accent }}
+          >
+            Meaning
+          </p>
+          <p className="mt-2 max-w-md text-2xl font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[1.85rem]">
+            {g.headline}
+          </p>
+          <p
+            className="mt-3 max-w-md text-[12px] leading-relaxed"
+            style={{ color: t.body }}
+          >
+            {g.intro}
+          </p>
+
+          <blockquote
+            className="mt-6 border-l-2 pl-4"
+            style={{ borderColor: t.accent }}
+          >
+            <p className="text-[15px] font-medium leading-snug tracking-[-0.01em]">
+              “{g.quote}”
+            </p>
+          </blockquote>
+
+          <p
+            className="mt-5 max-w-md text-[11px] leading-relaxed"
+            style={{ color: t.muted }}
+          >
+            {g.rules}
+          </p>
+        </div>
+
+        <div
+          className="relative flex min-h-[230px] items-center justify-center overflow-hidden rounded-[14px] border p-6"
+          style={{ backgroundColor: t.stage, borderColor: t.line }}
+        >
+          <div
+            className="absolute inset-x-5 bottom-9 top-5 border border-dashed"
+            style={{ borderColor: t.stageLine }}
+          />
+          {[
+            "left-[24px] top-[24px]",
+            "right-[24px] top-[24px]",
+            "left-[24px] bottom-[40px]",
+            "right-[24px] bottom-[40px]",
+          ].map((position) => (
+            <span
+              key={position}
+              className={`absolute ${position} text-[8px] uppercase`}
+              style={{ color: t.stageMuted, fontFamily: t.mono }}
+              aria-hidden="true"
+            >
+              x
+            </span>
+          ))}
+          <img
+            src={g.mark}
+            alt={g.markAlt}
+            className="relative h-24 w-auto sm:h-28"
+          />
+          <span
+            className="absolute bottom-2.5 left-3.5 hidden text-[8px] uppercase tracking-[0.14em] sm:inline"
+            style={{ color: t.stageMuted, fontFamily: t.mono }}
+          >
+            {g.markCaption}
+          </span>
+          <span
+            className="absolute bottom-2.5 right-3.5 text-[8px] uppercase tracking-[0.14em]"
+            style={{ color: t.accent, fontFamily: t.mono }}
+          >
+            {g.clearSpace}
+          </span>
+        </div>
+      </div>
+
+      <div
+        className="mt-8 grid gap-5 border-t pt-6 sm:grid-cols-3"
+        style={{ borderColor: t.line }}
+      >
+        {g.notes.map((note, index) => (
+          <div key={note.title}>
+            <span
+              className="text-[9px] tracking-[0.16em]"
+              style={{ color: t.accent, fontFamily: t.mono }}
+            >
+              0{index + 1}
+            </span>
+            <p className="mt-1.5 text-[13px] font-medium">{note.title}</p>
+            <p
+              className="mt-1 text-[11px] leading-relaxed"
+              style={{ color: t.body, opacity: 0.72 }}
+            >
+              {note.body}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div
+        className="mt-8 border-t pt-6"
+        style={{ borderColor: t.line }}
+      >
+        <div className="flex items-baseline justify-between gap-3">
+          <p
+            className="text-[9px] uppercase tracking-[0.18em]"
+            style={{ color: t.accent }}
+          >
+            Approved forms
+          </p>
+          <p
+            className="hidden text-[8px] uppercase tracking-[0.16em] sm:block"
+            style={{ color: t.muted, fontFamily: t.mono }}
+          >
+            {g.formsNote}
+          </p>
+        </div>
+
+        <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          {g.forms.map((form) => (
+            <div
+              key={form.label}
+              className="relative overflow-hidden rounded-[10px] px-3 pb-2.5 pt-2"
+              style={{ backgroundColor: form.bg, color: form.ink }}
+            >
+              <div
+                className="flex items-baseline justify-between gap-2 text-[7.5px] uppercase tracking-[0.12em]"
+                style={{ fontFamily: t.mono }}
+              >
+                <span>{form.label}</span>
+                <span className="hidden opacity-60 sm:inline">{form.min}</span>
+              </div>
+
+              <div className="flex h-[78px] items-center justify-center">
+                {form.tile ? (
+                  <span
+                    className="grid h-[58px] w-[58px] place-items-center rounded-[14px]"
+                    style={{ backgroundColor: form.tile }}
+                  >
+                    <img
+                      src={form.src}
+                      alt=""
+                      className={form.imgClass}
+                      style={form.filter ? { filter: form.filter } : undefined}
+                    />
+                  </span>
+                ) : (
+                  <img
+                    src={form.src}
+                    alt=""
+                    className={form.imgClass}
+                    style={form.filter ? { filter: form.filter } : undefined}
+                  />
+                )}
+              </div>
+
+              <div
+                className="flex items-baseline justify-between gap-2 text-[7.5px] uppercase tracking-[0.12em]"
+                style={{ fontFamily: t.mono }}
+              >
+                <span>{form.name}</span>
+                <span className="hidden opacity-60 sm:inline">{form.use}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </BrandShell>
+  );
+}
+
+function ColourTypePanel({ project }) {
+  const g = project.guideline;
+  const t = g.theme;
+  const families = {
+    display: t.display,
+    body: t.bodyFont,
+    mono: t.mono,
+  };
+
+  return (
+    <BrandShell theme={t}>
+      <BrandHeader project={project} />
+
+      <div className="mt-7 grid gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
+        <div>
+          <div className="flex items-baseline justify-between gap-3">
+            <p
+              className="text-[9px] uppercase tracking-[0.18em]"
+              style={{ color: t.accent }}
+            >
+              Colour
+            </p>
+            <p
+              className="text-[8px] uppercase tracking-[0.16em]"
+              style={{ color: t.muted, fontFamily: t.mono }}
+            >
+              {g.colourTitle}
+            </p>
+          </div>
+
+          <div className="mt-3 flex h-3 gap-0.5 overflow-hidden rounded-full ring-1 ring-white/10">
+            {project.palette.map((colour) => (
+              <span
+                key={colour.hex}
+                className="block h-full"
+                style={{
+                  backgroundColor: colour.hex,
+                  width: `${colour.share ?? 25}%`,
+                  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.16)",
+                }}
+              />
+            ))}
+          </div>
+
+          <ul className="mt-4">
+            {project.palette.map((colour) => (
+              <li
+                key={colour.hex}
+                className="flex items-center gap-3 border-b py-2.5 last:border-b-0"
+                style={{ borderColor: t.line }}
+              >
+                <span
+                  className="h-7 w-7 shrink-0 rounded-[6px] ring-1 ring-white/30"
+                  style={{ backgroundColor: colour.hex }}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="text-[11px] font-medium">
+                      {colour.name}
+                    </span>
+                    <span
+                      className="text-[8px] uppercase tracking-[0.12em]"
+                      style={{ color: t.muted, fontFamily: t.mono }}
+                    >
+                      {colour.hex} · {colour.share ?? 25}%
+                    </span>
+                  </span>
+                  <span
+                    className="mt-0.5 block text-[10px] leading-relaxed"
+                    style={{ color: t.body, opacity: 0.65 }}
+                  >
+                    {colour.role}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <p
+            className="mt-4 text-[10.5px] leading-relaxed"
+            style={{ color: t.muted }}
+          >
+            {g.colourRules}
+          </p>
+        </div>
+
+        <div>
+          <div className="flex items-baseline justify-between gap-3">
+            <p
+              className="text-[9px] uppercase tracking-[0.18em]"
+              style={{ color: t.accent }}
+            >
+              Typography
+            </p>
+            <p
+              className="text-[8px] uppercase tracking-[0.16em]"
+              style={{ color: t.muted, fontFamily: t.mono }}
+            >
+              {g.typeTitle}
+            </p>
+          </div>
+
+          <div className="mt-3 space-y-4">
+            {g.type.map((row) => (
+              <div
+                key={row.label}
+                className="border-b pb-3 last:border-b-0 last:pb-0"
+                style={{ borderColor: t.line }}
+              >
+                <div
+                  className="flex items-baseline justify-between gap-3 text-[8px] uppercase tracking-[0.14em]"
+                  style={{ color: t.muted, fontFamily: t.mono }}
+                >
+                  <span>{row.label}</span>
+                  <span>{row.spec}</span>
+                </div>
+                <p
+                  className="mt-1.5 leading-snug"
+                  style={{
+                    fontFamily: families[row.family],
+                    fontSize: row.size,
+                    fontWeight: row.weight,
+                    letterSpacing: row.family === "mono" ? "0.02em" : "-0.01em",
+                    color: t.ink,
+                  }}
+                >
+                  {row.sample}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p
+            className="mt-4 text-[10.5px] leading-relaxed"
+            style={{ color: t.muted }}
+          >
+            {g.typeNote}
+          </p>
+        </div>
+      </div>
+
+      <p
+        className="mt-6 border-t pt-3 text-[8px] uppercase tracking-[0.16em]"
+        style={{
+          borderColor: t.line,
+          color: t.muted,
+          fontFamily: t.mono,
+        }}
+      >
+        {g.spacing}
+      </p>
+    </BrandShell>
+  );
+}
+
 function GalleryTile({ item, defaultGround, span }) {
   const wide = item.span === "wide";
   const ground = item.ground ?? defaultGround;
@@ -618,7 +998,14 @@ export default function ProjectDetail() {
                 </ol>
               </CaseBlock>
 
-              {project.galleryWide ? (
+              {project.guideline ? (
+                <CaseBlockWide
+                  index="06"
+                  title={caseStudy.explorationTitle ?? "The Mark"}
+                >
+                  <BrandGuideline project={project} />
+                </CaseBlockWide>
+              ) : project.galleryWide ? (
                 <CaseBlockWide
                   index="06"
                   title={caseStudy.explorationTitle ?? "Wireframes"}
@@ -634,7 +1021,18 @@ export default function ProjectDetail() {
                 </CaseBlock>
               )}
 
-              <CaseBlockWide index="07" title={caseStudy.finalTitle ?? "Final UI"}>
+              {project.guideline ? (
+                <CaseBlockWide
+                  index="07"
+                  title={caseStudy.finalTitle ?? "Colour & Type"}
+                >
+                  <ColourTypePanel project={project} />
+                </CaseBlockWide>
+              ) : (
+                <CaseBlockWide
+                  index="07"
+                  title={caseStudy.finalTitle ?? "Final UI"}
+                >
                 <figure>
                   {project.finalBare ? (
                     <img
@@ -677,7 +1075,8 @@ export default function ProjectDetail() {
                     {caseStudy.finalUiCaption}
                   </figcaption>
                 </figure>
-              </CaseBlockWide>
+                </CaseBlockWide>
+              )}
 
               <CaseBlock index="08" title="Outcome">
                 <p>{caseStudy.outcome}</p>

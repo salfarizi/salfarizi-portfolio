@@ -162,8 +162,16 @@ Edit `src/data/projects.js`. Each entry supports:
   kind: "logo",              // optional — keeps logo gallery tiles on paper
   accent,                    // optional — hex used for the card dot + highlights
   metrics: [{ value, label }],   // optional — hidden when omitted
-  palette: [{ name, hex, role }],// optional — palette strip in the sidebar
+  palette: [{ name, hex, role, share }],
+                             // optional — palette strip in the sidebar; share (%)
+                             // also sizes the guideline's proportion bar
   type: { family, scale, note }, // optional — typography sidebar block
+  guideline: { theme, label, year, lockup, mark, headline, intro, notes,
+               quote, rules, forms, colourTitle, colourRules, typeTitle,
+               type, typeNote, spacing },
+                             // optional - draws sections 06/07 as a native brand
+                             // guideline (mark, approved forms, palette, type)
+                             // instead of gallery and finalImage artwork
   galleryCols: 2,            // optional - 2 or 3 columns, defaults to 3
   galleryMobileCols: 2,      // optional - 2 columns on phones for portrait screens
   galleryWide: true,         // optional - run section 06 at full article width
@@ -201,6 +209,12 @@ the project is an identity. Lockup tiles that just repeat the wordmark already
 shown on the cover were removed from every project so the page does not restate
 the same logo three times.
 
+Identity projects with a `guideline` block skip the gallery and final artwork
+entirely: section 06 draws the mark, its meaning, clear space, and four approved
+forms on the brand's own ground, and section 07 draws the palette, type
+specimen, and usage rules the same way. Both are real DOM and text, so they
+reflow at 390 px instead of shrinking a board screenshot.
+
 Every project uses a 1920×1080 cover generated in the poster style of the
 portfolio deck. Keep the PNG source in `public/images/projects/` and reference
 the generated `.webp` in `projects.js`:
@@ -215,8 +229,8 @@ imageHeight: 1080,
 replacing `meatmap.png` and restarting dev (or rebuilding) is enough. Generated
 `.webp` files are gitignored. Supporting artwork — logos, marks, app icons, and
 UI screens — lives in `public/images/projects/<slug>/` and is referenced from
-`gallery`, the "Final UI" image (`<slug>/final.webp`), and the case-study
-sidebar.
+`gallery`, the guideline panels, the "Final UI" image (`<slug>/final.webp`), and
+the case-study sidebar.
 
 Cards render artwork in a 16:9 frame with `object-contain`, so the full poster
 stays visible at every width; the project detail hero always shows the full
